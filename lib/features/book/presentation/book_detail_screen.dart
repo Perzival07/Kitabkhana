@@ -42,6 +42,7 @@ import '../../locations/presentation/location_picker.dart';
 import '../../reading/presentation/update_page_flow.dart';
 import '../application/book_progress.dart';
 import 'widgets/celebration.dart';
+import '../../settings/presentation/support_prompt_dialog.dart';
 
 /// A book's page: header, status, progress, location or loan, actions, notes,
 /// tags and details. With [embedded] (the right pane on wide screens) it has
@@ -89,6 +90,7 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
     if (status == ReadStatus.finished && !wasFinished && mounted) {
       Haptics.success();
       setState(() => _celebrate++);
+      await maybeAskForSupport(context, ref);
     }
   }
 

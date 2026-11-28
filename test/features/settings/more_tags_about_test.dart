@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kitabkhana/app/app_config.dart' show kAppVersion;
+import 'package:kitabkhana/app/app_config.dart' show kAppVersion, kDonateUrl;
+import 'package:kitabkhana/app/settings_providers.dart';
 import 'package:kitabkhana/app/library_providers.dart';
 import 'package:kitabkhana/core/failure.dart';
 import 'package:kitabkhana/core/result.dart';
@@ -12,6 +13,7 @@ import 'package:kitabkhana/features/locations/domain/location.dart';
 import 'package:kitabkhana/features/quotes/domain/quote.dart';
 
 import '../../helpers/add_flow_harness.dart';
+import '../../helpers/fake_launcher.dart';
 import '../../helpers/pump_router_app.dart';
 import '../../helpers/repo_harness.dart';
 
@@ -252,6 +254,25 @@ void main() {
       );
       await end(t);
     });
+  });
+
+  testWidgets('More links to Ko-fi', (t) async {
+    h = AddFlowHarness();
+    final launcher = FakeLauncher();
+    final c = await pumpRouterApp(
+      t,
+      size: const Size(420, 900),
+      overrides: [
+        ...h.overrides,
+        externalLauncherProvider.overrideWithValue(launcher),
+      ],
+    );
+    routerOf(c).go('/more');
+    await t.pumpAndSettle();
+    await t.tap(find.text('Support on Ko-fi'));
+    await t.pumpAndSettle();
+    expect(launcher.opened, <Uri>[Uri.parse(kDonateUrl)]);
+    await end(t);
   });
 
   group('About', () {

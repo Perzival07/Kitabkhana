@@ -11,6 +11,7 @@ import '../../../app/reading_providers.dart';
 import '../../../app/repositories.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/result.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../ui/ui.dart';
 import 'reading_timer_button.dart';
@@ -20,6 +21,7 @@ import '../../library/domain/book_enums.dart';
 import '../../library/presentation/book_cover_view.dart';
 import '../../quotes/domain/quote_repository.dart';
 import '../../quotes/presentation/quote_tile.dart';
+import '../../settings/presentation/support_prompt_dialog.dart';
 import '../domain/pace.dart';
 import 'update_page_flow.dart';
 import '../../../app/today_provider.dart';
@@ -230,11 +232,14 @@ class _ReadingCard extends ConsumerWidget {
   /// Pushes the button to the bottom of a card of fixed height.
   final bool fillHeight;
 
-  Future<void> _finish(WidgetRef ref, Book b) async {
+  Future<void> _finish(BuildContext context, WidgetRef ref, Book b) async {
     final today = ref.read(clockProvider).today();
-    await ref
+    final r = await ref
         .read(bookRepositoryProvider)
         .update(b.id, (x) => withStatus(x, ReadStatus.finished, today));
+    if (r is Ok<Book> && b.status != ReadStatus.finished && context.mounted) {
+      await maybeAskForSupport(context, ref);
+    }
   }
 
   @override
@@ -339,7 +344,7 @@ class _ReadingCard extends ConsumerWidget {
                     context,
                     ref,
                     book,
-                    onMarkFinished: (b) => _finish(ref, b),
+                    onMarkFinished: (b) => _finish(context, ref, b),
                   ),
                 ),
               ),
@@ -360,7 +365,7 @@ class _ReadingCard extends ConsumerWidget {
                       context,
                       ref,
                       book,
-                      onMarkFinished: (b) => _finish(ref, b),
+                      onMarkFinished: (b) => _finish(context, ref, b),
                     );
                   }
                 },

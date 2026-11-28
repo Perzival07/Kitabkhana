@@ -3226,6 +3226,36 @@ abstract class AppLocalizations {
   /// **'Optional. The app stays free either way.'**
   String get aboutSupportSubtitle;
 
+  /// No description provided for @supportPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Kitabkhana?'**
+  String get supportPromptTitle;
+
+  /// No description provided for @supportPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitabkhana is free and has no ads. If it\'s helping you read, you could buy me a coffee on Ko-fi.'**
+  String get supportPromptBody;
+
+  /// No description provided for @supportPromptSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy me a coffee'**
+  String get supportPromptSupport;
+
+  /// No description provided for @supportPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get supportPromptLater;
+
+  /// No description provided for @supportPromptNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t ask again'**
+  String get supportPromptNever;
+
   /// No description provided for @aboutTagline.
   ///
   /// In en, this message translates to:

@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../data/db/database_provider.dart';
+import '../features/settings/application/support_prompt.dart';
 import '../features/settings/data/drift_settings_repository.dart';
 import '../features/settings/domain/app_settings.dart';
 import '../features/reminders/application/loan_nudge.dart';
@@ -13,6 +14,11 @@ part 'settings_providers.g.dart';
 @Riverpod(keepAlive: true)
 SettingsRepository settingsRepository(Ref ref) =>
     DriftSettingsRepository(ref.watch(appDatabaseProvider));
+
+/// When to ask about supporting the app on Ko-fi.
+@Riverpod(keepAlive: true)
+SupportPrompt supportPrompt(Ref ref) =>
+    SupportPrompt(ref.watch(appDatabaseProvider));
 
 /// Settings as they change.
 @Riverpod(keepAlive: true)

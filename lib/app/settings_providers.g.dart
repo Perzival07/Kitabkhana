@@ -57,6 +57,52 @@ final class SettingsRepositoryProvider
 String _$settingsRepositoryHash() =>
     r'0eda22c9c7a5e68c8661bf58b528d73264ef9a19';
 
+/// When to ask about supporting the app on Ko-fi.
+
+@ProviderFor(supportPrompt)
+final supportPromptProvider = SupportPromptProvider._();
+
+/// When to ask about supporting the app on Ko-fi.
+
+final class SupportPromptProvider
+    extends $FunctionalProvider<SupportPrompt, SupportPrompt, SupportPrompt>
+    with $Provider<SupportPrompt> {
+  /// When to ask about supporting the app on Ko-fi.
+  SupportPromptProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'supportPromptProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$supportPromptHash();
+
+  @$internal
+  @override
+  $ProviderElement<SupportPrompt> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SupportPrompt create(Ref ref) {
+    return supportPrompt(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SupportPrompt value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SupportPrompt>(value),
+    );
+  }
+}
+
+String _$supportPromptHash() => r'e68b73b35cfe90abd983b1a3e8cadd2070a13090';
+
 /// Settings as they change.
 
 @ProviderFor(settingsStream)

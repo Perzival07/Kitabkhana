@@ -85,7 +85,10 @@ void main() {
       }
     }
     expect(found, isNotEmpty);
-    for (final host in found) {
+    // Opened in the browser (a new tab on the web), never fetched by the
+    // app, so they need no connect-src entry.
+    const linksOnly = <String>{'https://ko-fi.com'};
+    for (final host in found.difference(linksOnly)) {
       expect(allowed, contains(host), reason: '$host is contacted but blocked');
     }
   });

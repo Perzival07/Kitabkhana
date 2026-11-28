@@ -1993,6 +1993,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutSupportSubtitle => 'Optional. The app stays free either way.';
 
   @override
+  String get supportPromptTitle => 'Enjoying Kitabkhana?';
+
+  @override
+  String get supportPromptBody =>
+      'Kitabkhana is free and has no ads. If it\'s helping you read, you could buy me a coffee on Ko-fi.';
+
+  @override
+  String get supportPromptSupport => 'Buy me a coffee';
+
+  @override
+  String get supportPromptLater => 'Not now';
+
+  @override
+  String get supportPromptNever => 'Don\'t ask again';
+
+  @override
   String get aboutTagline =>
       'A private home for the books you own, lend and love.';
 

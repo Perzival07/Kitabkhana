@@ -1992,6 +1992,22 @@ class AppLocalizationsBn extends AppLocalizations {
       'ঐচ্ছিক। অ্যাপটি সব সময় বিনামূল্যে থাকবে।';
 
   @override
+  String get supportPromptTitle => 'Kitabkhana ভালো লাগছে?';
+
+  @override
+  String get supportPromptBody =>
+      'Kitabkhana বিনামূল্যে, এতে কোনো বিজ্ঞাপন নেই। এটি যদি আপনার পড়ায় কাজে আসে, তাহলে Ko-fi-তে আমাকে এক কাপ কফি খাওয়াতে পারেন।';
+
+  @override
+  String get supportPromptSupport => 'কফি খাওয়ান';
+
+  @override
+  String get supportPromptLater => 'এখন নয়';
+
+  @override
+  String get supportPromptNever => 'আর জিজ্ঞেস করবেন না';
+
+  @override
   String get aboutTagline =>
       'আপনার নিজের, ধার দেওয়া আর প্রিয় বইয়ের একটি নিজস্ব ঘর।';
 

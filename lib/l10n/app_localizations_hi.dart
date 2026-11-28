@@ -1989,6 +1989,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aboutSupportSubtitle => 'वैकल्पिक। ऐप हर हाल में मुफ़्त रहेगा।';
 
   @override
+  String get supportPromptTitle => 'Kitabkhana पसंद आ रहा है?';
+
+  @override
+  String get supportPromptBody =>
+      'Kitabkhana मुफ़्त है और इसमें कोई विज्ञापन नहीं है। अगर यह आपके पढ़ने में काम आ रहा है, तो Ko-fi पर मुझे एक कॉफ़ी पिला सकते हैं।';
+
+  @override
+  String get supportPromptSupport => 'कॉफ़ी पिलाएँ';
+
+  @override
+  String get supportPromptLater => 'अभी नहीं';
+
+  @override
+  String get supportPromptNever => 'फिर न पूछें';
+
+  @override
   String get aboutTagline => 'आपकी अपनी, उधार दी और प्यारी किताबों का निजी घर।';
 
   @override

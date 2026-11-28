@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/app_config.dart';
 import '../../../app/app_config_provider.dart';
 import '../../../app/book_detail_providers.dart';
 import '../../../app/library_providers.dart';
 import '../../../app/add_book_providers.dart';
 import '../../../app/quote_providers.dart';
 import '../../../app/reminder_providers.dart';
+import '../../../app/settings_providers.dart';
 import '../../../app/tag_providers.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/tokens.dart';
@@ -76,6 +78,14 @@ class MoreScreen extends ConsumerWidget {
               icon: Icons.info_outline_rounded,
               title: l10n.moreAbout,
               route: Routes.about,
+            ),
+            ListTile(
+              leading: const Icon(Icons.local_cafe_outlined),
+              title: Text(l10n.aboutSupport),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () => ref
+                  .read(externalLauncherProvider)
+                  .open(Uri.parse(kDonateUrl)),
             ),
             if (ref.watch(appConfigProvider).isDev)
               ListTile(
