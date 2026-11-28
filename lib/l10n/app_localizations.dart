@@ -3214,6 +3214,18 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get aboutPrivacyPolicy;
 
+  /// No description provided for @aboutSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support on Ko-fi'**
+  String get aboutSupport;
+
+  /// No description provided for @aboutSupportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The app stays free either way.'**
+  String get aboutSupportSubtitle;
+
   /// No description provided for @aboutTagline.
   ///
   /// In en, this message translates to:

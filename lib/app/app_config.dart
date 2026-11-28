@@ -31,6 +31,9 @@ const String kReleaseCertSha1 = '9B79747109110E63F1855CB701F6CE6DA42EAB2F';
 /// the About screen shows the link only when it is set.
 const String kPrivacyPolicyUrl = String.fromEnvironment('PRIVACY_URL');
 
+/// Ko-fi page for optional tips, linked from the About screen.
+const String kDonateUrl = 'https://ko-fi.com/perzival07';
+
 /// Immutable per-flavor configuration passed to [bootstrap].
 class AppConfig {
   const AppConfig({

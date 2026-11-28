@@ -1983,6 +1983,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aboutPrivacyPolicy => 'निजता नीति';
 
   @override
+  String get aboutSupport => 'Ko-fi पर सहयोग करें';
+
+  @override
+  String get aboutSupportSubtitle => 'वैकल्पिक। ऐप हर हाल में मुफ़्त रहेगा।';
+
+  @override
   String get aboutTagline => 'आपकी अपनी, उधार दी और प्यारी किताबों का निजी घर।';
 
   @override

@@ -1985,6 +1985,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get aboutPrivacyPolicy => 'গোপনীয়তা নীতি';
 
   @override
+  String get aboutSupport => 'Ko-fi-তে সমর্থন করুন';
+
+  @override
+  String get aboutSupportSubtitle =>
+      'ঐচ্ছিক। অ্যাপটি সব সময় বিনামূল্যে থাকবে।';
+
+  @override
   String get aboutTagline =>
       'আপনার নিজের, ধার দেওয়া আর প্রিয় বইয়ের একটি নিজস্ব ঘর।';
 

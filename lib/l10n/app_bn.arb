@@ -519,6 +519,8 @@
   "aboutVersion": "সংস্করণ {version}",
   "aboutLicenses": "ওপেন-সোর্স লাইসেন্স",
   "aboutPrivacyPolicy": "গোপনীয়তা নীতি",
+  "aboutSupport": "Ko-fi-তে সমর্থন করুন",
+  "aboutSupportSubtitle": "ঐচ্ছিক। অ্যাপটি সব সময় বিনামূল্যে থাকবে।",
   "aboutTagline": "আপনার নিজের, ধার দেওয়া আর প্রিয় বইয়ের একটি নিজস্ব ঘর।",
   "aboutMadeWithCare": "যত্ন করে তৈরি",
   "onboardingSkip": "এড়িয়ে যান",

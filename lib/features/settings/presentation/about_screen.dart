@@ -6,7 +6,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../ui/ui.dart';
 
-/// Version, licences, privacy link and a small sign-off.
+/// Version, licences, privacy and support links, and a small sign-off.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -59,6 +59,16 @@ class AboutScreen extends StatelessWidget {
                       mode: LaunchMode.externalApplication,
                     ),
                   ),
+                ListTile(
+                  leading: const Icon(Icons.local_cafe_outlined),
+                  title: Text(l10n.aboutSupport),
+                  subtitle: Text(l10n.aboutSupportSubtitle),
+                  trailing: const Icon(Icons.open_in_new_rounded),
+                  onTap: () => launchUrl(
+                    Uri.parse(kDonateUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
                 const SizedBox(height: KSpacing.huge),
                 Center(
                   child: Text(

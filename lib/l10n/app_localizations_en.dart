@@ -1987,6 +1987,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutPrivacyPolicy => 'Privacy policy';
 
   @override
+  String get aboutSupport => 'Support on Ko-fi';
+
+  @override
+  String get aboutSupportSubtitle => 'Optional. The app stays free either way.';
+
+  @override
   String get aboutTagline =>
       'A private home for the books you own, lend and love.';
 

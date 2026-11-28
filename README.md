@@ -5,6 +5,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Android%20·%20iOS%20·%20Web%20(PWA)-B4532A)
 ![Privacy](https://img.shields.io/badge/accounts-none-1F5C5B)
 ![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-1F5C5B)
+[![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/perzival07)
 
 **A private, offline-first home library and reading tracker for Android, iOS and the web.**
 
@@ -91,6 +92,7 @@ once its secrets are added (see [docs/RELEASING.md](docs/RELEASING.md)).
 - [Localisation](#localisation)
 - [Known limits](#known-limits)
 - [Documentation index](#documentation-index)
+- [Support the project](#support-the-project)
 - [Licence](#licence)
 
 ---
@@ -856,6 +858,13 @@ To add a language, copy `app_en.arb` to `app_<code>.arb`, translate the values (
 | [BUILD_LOG](BUILD_LOG.md) · [CHANGELOG](CHANGELOG.md) | How it was built, what changed |
 
 ---
+
+## Support the project
+
+Kitabkhana is free and has no ads. If it's useful to you and you'd like to
+say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/perzival07) or
+[sponsor me on GitHub](https://github.com/sponsors/Perzival07). It's
+entirely optional, and starring the repo or reporting a bug helps too.
 
 ## Licence
 
