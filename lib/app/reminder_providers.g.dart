@@ -117,7 +117,7 @@ final class NotificationSchedulerProvider
 }
 
 String _$notificationSchedulerHash() =>
-    r'87b4e6947f542182eb2ffead72e87916971884c1';
+    r'f84fb618e853d49d35bb32d138e8edb83868c233';
 
 @ProviderFor(loanReminderService)
 final loanReminderServiceProvider = LoanReminderServiceProvider._();
@@ -165,7 +165,7 @@ final class LoanReminderServiceProvider
 }
 
 String _$loanReminderServiceHash() =>
-    r'8e9258b24fa4c8f08762fb149f1f2f3994dd5fcf';
+    r'75246c78b1e54a8de34b25621100fc57089ef72a';
 
 @ProviderFor(readingReminderService)
 final readingReminderServiceProvider = ReadingReminderServiceProvider._();
@@ -213,7 +213,7 @@ final class ReadingReminderServiceProvider
 }
 
 String _$readingReminderServiceHash() =>
-    r'c4b302dc98aa75c4740feda146be6cb515461494';
+    r'bd6e5882b1a54ded82684ba63417197939eae817';
 
 @ProviderFor(loanNudge)
 final loanNudgeProvider = LoanNudgeProvider._();

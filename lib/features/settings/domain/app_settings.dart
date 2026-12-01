@@ -4,6 +4,10 @@ export '../../library/application/library_query.dart' show LibraryView;
 
 enum ThemePreference { system, light, dark }
 
+/// The language the app is shown in. [system] follows the device; the others
+/// are named by their language code.
+enum AppLanguage { system, en, hi, bn }
+
 enum GridDensity {
   /// The usual cover size.
   comfortable,
@@ -49,6 +53,7 @@ final class DayTime {
 final class AppSettings {
   const AppSettings({
     this.theme = ThemePreference.system,
+    this.language = AppLanguage.system,
     this.libraryView = LibraryView.grid,
     this.gridDensity = GridDensity.comfortable,
     this.defaultLoanDays = 0,
@@ -62,6 +67,7 @@ final class AppSettings {
   static const defaults = AppSettings();
 
   final ThemePreference theme;
+  final AppLanguage language;
   final LibraryView libraryView;
   final GridDensity gridDensity;
 
@@ -85,6 +91,7 @@ final class AppSettings {
 
   AppSettings copyWith({
     ThemePreference? theme,
+    AppLanguage? language,
     LibraryView? libraryView,
     GridDensity? gridDensity,
     int? defaultLoanDays,
@@ -95,6 +102,7 @@ final class AppSettings {
     bool? crashReports,
   }) => AppSettings(
     theme: theme ?? this.theme,
+    language: language ?? this.language,
     libraryView: libraryView ?? this.libraryView,
     gridDensity: gridDensity ?? this.gridDensity,
     defaultLoanDays: defaultLoanDays ?? this.defaultLoanDays,
@@ -110,6 +118,7 @@ final class AppSettings {
   bool operator ==(Object other) =>
       other is AppSettings &&
       other.theme == theme &&
+      other.language == language &&
       other.libraryView == libraryView &&
       other.gridDensity == gridDensity &&
       other.defaultLoanDays == defaultLoanDays &&
@@ -122,6 +131,7 @@ final class AppSettings {
   @override
   int get hashCode => Object.hash(
     theme,
+    language,
     libraryView,
     gridDensity,
     defaultLoanDays,

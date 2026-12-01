@@ -7,6 +7,7 @@ import '../features/reading/presentation/home_widget_sync.dart';
 import '../l10n/app_localizations.dart';
 import 'app_config_provider.dart';
 import 'crash_screenshot.dart';
+import 'locale_provider.dart';
 import 'reminder_providers.dart';
 import 'router/app_router.dart';
 import 'router/routes.dart';
@@ -22,6 +23,7 @@ class AppRoot extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(appConfigProvider);
     final mode = ref.watch(themeModeControllerProvider);
+    final language = ref.watch(languageControllerProvider);
     final router = ref.watch(appRouterProvider);
     // A tapped loan reminder opens that book.
     ref.listen<String?>(notificationTapProvider, (_, bookId) {
@@ -36,6 +38,7 @@ class AppRoot extends ConsumerWidget {
       darkTheme: AppTheme.dark,
       themeMode: mode,
       routerConfig: router,
+      locale: localeFor(language),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) {

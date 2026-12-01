@@ -8,6 +8,7 @@ import 'package:kitabkhana/app/app_config.dart' show kAppVersion;
 import 'package:kitabkhana/app/backup_providers.dart';
 import 'package:kitabkhana/app/library_providers.dart';
 import 'package:kitabkhana/app/settings_providers.dart';
+import 'package:kitabkhana/app/locale_provider.dart';
 import 'package:kitabkhana/app/theme/theme_mode_provider.dart';
 import 'package:kitabkhana/features/backup/application/auto_backup.dart';
 import 'package:kitabkhana/features/backup/application/export_backup.dart';
@@ -152,6 +153,55 @@ void main() {
       ThemeMode.light,
     );
     expect((await stored(t)).theme, ThemePreference.light);
+    await end(t);
+  });
+
+  testWidgets('choosing a language switches the app at once and is kept', (
+    t,
+  ) async {
+    h = AddFlowHarness();
+    final c = await open(t);
+    expect(c.read(languageControllerProvider), AppLanguage.system);
+    expect(find.text('Phone’s language'), findsOneWidget);
+
+    await t.tap(find.text('Language'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('বাংলা'));
+    await t.pumpAndSettle();
+    expect(c.read(languageControllerProvider), AppLanguage.bn);
+    expect(
+      t.widget<MaterialApp>(find.byType(MaterialApp)).locale,
+      const Locale('bn'),
+    );
+    // The screen itself is now in Bengali.
+    expect(find.text('ভাষা'), findsOneWidget);
+    expect(find.text('থিম'), findsOneWidget);
+    expect((await stored(t)).language, AppLanguage.bn);
+
+    // Back to following the phone (English in tests).
+    await t.tap(find.text('ভাষা'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('ফোনের ভাষা'));
+    await t.pumpAndSettle();
+    expect(t.widget<MaterialApp>(find.byType(MaterialApp)).locale, isNull);
+    expect(find.text('Theme'), findsOneWidget);
+    expect((await stored(t)).language, AppLanguage.system);
+    await end(t);
+  });
+
+  testWidgets('the chosen language survives a restart', (t) async {
+    h = AddFlowHarness();
+    await open(t);
+    await t.tap(find.text('Language'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('हिन्दी'));
+    await t.pumpAndSettle();
+    await end(t);
+
+    final c = await open(t);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(c.read(languageControllerProvider), AppLanguage.hi);
+    expect(find.text('भाषा'), findsOneWidget);
     await end(t);
   });
 

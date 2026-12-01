@@ -6,8 +6,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../core/rate_limiter.dart';
 import '../data/cache/drift_lookup_cache_store.dart';
 import '../data/db/database_provider.dart';
+import '../data/free_reading/free_reading_clients.dart';
 import '../data/google_books/google_books_client.dart';
+import '../data/inventaire/inventaire_client.dart';
 import '../data/open_library/open_library_client.dart';
+import '../data/wikidata/wikidata_client.dart';
+import '../data/wikipedia/wikipedia_client.dart';
+import '../features/book/application/book_extras_service.dart';
 import '../features/library/application/book_lookup_service.dart';
 import '../features/library/application/fallback_book_info_source.dart';
 import '../features/library/domain/book_info_source.dart';
@@ -24,7 +29,11 @@ http.Client httpClient(Ref ref) {
   return client;
 }
 
-/// Open Library first; Google Books only when it has no answer.
+/// `User-Agent` for the catalogues; null on the web, where browsers forbid it.
+String? _userAgent(AppConfig config) => kIsWeb ? null : config.userAgent;
+
+/// Open Library first; Google Books only when it has no answer; Inventaire
+/// (open data, built on Wikidata) last, for ISBNs neither knows.
 @Riverpod(keepAlive: true)
 BookInfoSource bookInfoSource(Ref ref) {
   final config = ref.watch(appConfigProvider);
@@ -35,15 +44,54 @@ BookInfoSource bookInfoSource(Ref ref) {
       client: client,
       limiter: ref.watch(openLibraryRateLimiterProvider),
       clock: clock,
-      // Browsers do not allow overriding the User-Agent header.
-      userAgent: kIsWeb ? null : config.userAgent,
+      userAgent: _userAgent(config),
     ),
-    fallback: GoogleBooksClient(
+    fallback: FallbackBookInfoSource(
+      primary: GoogleBooksClient(
+        client: client,
+        limiter: RateLimiter(rate: 1, burst: 3, clock: clock),
+        apiKey: kGoogleBooksKey,
+        appHeaders: googleAppHeaders(config),
+      ),
+      fallback: ref.watch(inventaireClientProvider),
+    ),
+  );
+}
+
+@Riverpod(keepAlive: true)
+InventaireClient inventaireClient(Ref ref) => InventaireClient(
+  client: ref.watch(httpClientProvider),
+  limiter: RateLimiter(rate: 1, burst: 3, clock: ref.watch(clockProvider)),
+  userAgent: _userAgent(ref.watch(appConfigProvider)),
+);
+
+/// A book's Wikipedia summary, Wikidata facts and free copies, fetched only
+/// when the reader asks on the book page.
+@Riverpod(keepAlive: true)
+BookExtrasService bookExtrasService(Ref ref) {
+  final client = ref.watch(httpClientProvider);
+  final clock = ref.watch(clockProvider);
+  final ua = _userAgent(ref.watch(appConfigProvider));
+  RateLimiter limiter() => RateLimiter(rate: 1, burst: 3, clock: clock);
+  return BookExtrasService(
+    cache: ref.watch(lookupCacheStoreProvider),
+    clock: clock,
+    ebooks: OpenLibraryEbookClient(
       client: client,
-      limiter: RateLimiter(rate: 1, burst: 3, clock: clock),
-      apiKey: kGoogleBooksKey,
-      appHeaders: googleAppHeaders(config),
+      // Shares Open Library's limit with the catalogue lookups.
+      limiter: ref.watch(openLibraryRateLimiterProvider),
+      userAgent: ua,
     ),
+    wikidata: WikidataClient(client: client, limiter: limiter(), userAgent: ua),
+    wikipedia: WikipediaClient(
+      client: client,
+      limiter: limiter(),
+      userAgent: ua,
+    ),
+    inventaire: ref.watch(inventaireClientProvider),
+    gutendex: GutendexClient(client: client, limiter: limiter(), userAgent: ua),
+    librivox: LibriVoxClient(client: client, limiter: limiter(), userAgent: ua),
+    canCallNoCorsServices: !kIsWeb,
   );
 }
 

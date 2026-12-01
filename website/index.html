@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitabkhana: a private home for your books</title>
+<meta name="description" content="Kitabkhana is a free, private, offline-first home library and reading tracker for Android, iOS and the web. No account, no ads.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="assets/img/icon.png">
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fonts/Fraunces-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/Fraunces-600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/Fraunces-Italic-400.ttf);font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-500.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-600.ttf);font-weight:600;font-display:swap}
+
+:root{
+  --bg:#FBF7F0;--surface:#FFFFFF;--surface-2:#F3EDE3;--text:#1F1B16;--muted:#6B6259;
+  --line:#E5DDD0;--primary:#B4532A;--primary-strong:#A64A24;--on-primary:#FFFFFF;--teal:#1F5C5B;
+  --band:#1F1B16;--band-text:#F2EBE1;--band-muted:#B3A89A;
+  --radius:22px;--shadow:0 24px 60px -28px rgba(60,35,15,.38);
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15120F;--surface:#1E1A16;--surface-2:#2A241E;--text:#F2EBE1;--muted:#B3A89A;
+  --line:#3A322A;--primary:#E08A5B;--primary-strong:#E08A5B;--on-primary:#2A1308;--teal:#7FB8B5;
+  --band:#0E0C0A;--shadow:0 24px 60px -28px rgba(0,0,0,.85);
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:1.45rem}
+em{font-style:italic;font-weight:400;color:var(--primary)}
+.eyebrow{font:600 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
+.lead{font-size:1.2rem;color:var(--muted);max-width:42ch}
+section{padding:110px 0}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.head{margin-bottom:56px}
+.head h2{margin-top:16px}.head .lead{margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.9em 1.5em;border-radius:999px;font:600 1rem/1 var(--sans);text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-strong)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.center .btn-row{justify-content:center}
+.alt{background:var(--surface-2)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.3rem var(--serif);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:9px}
+.nav-links{display:flex;gap:24px;margin-right:auto;font-size:.95rem;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--text)}
+nav .btn{padding:.65em 1.2em;font-size:.92rem}
+@media (max-width:860px){.nav-links,nav .btn-ghost{display:none}nav .wrap{justify-content:space-between}}
+
+/* Screenshots: always whole, upright, at their real 780×1688 shape. */
+.shots{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,var(--w,260px)));gap:var(--gap,22px);justify-content:center;align-items:start}
+.shot{margin:0}
+.phone{padding:5px;border-radius:12px;background:#16120E;box-shadow:var(--shadow)}
+.phone img{width:100%;height:auto;aspect-ratio:780/1688;border-radius:7px}
+@media (prefers-color-scheme:dark){.phone{box-shadow:var(--shadow),0 0 0 1px #3A322A}}
+.shot figcaption{margin-top:14px;text-align:center;font-size:.9rem;color:var(--muted);line-height:1.4}
+.shot figcaption b{display:block;color:var(--text);font-weight:600}
+.tablet{padding:8px;border-radius:14px;background:#16120E;box-shadow:var(--shadow)}
+.tablet img{width:100%;height:auto;aspect-ratio:2560/1600;border-radius:7px}
+.sharecard img{width:100%;height:auto;aspect-ratio:400/700;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* hero */
+.hero{padding:80px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero p.lead{margin-top:24px}
+.hero .shots{--n:2;--w:230px}
+.scroll-cue{margin-top:56px;font:600 .72rem var(--sans);letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:12px}
+.scroll-cue::before{content:"";width:1px;height:38px;background:linear-gradient(var(--primary),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(8px)}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shots{--w:170px;--gap:14px}}
+
+/* band */
+.band{background:var(--band);color:var(--band-text)}
+.band h2{max-width:20ch;margin-inline:auto}
+.band h2 span{color:var(--band-muted)}
+.band .lead{color:var(--band-muted);margin-top:24px}
+
+/* two cards */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
+.card .num{font:600 .8rem var(--sans);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.card h3{margin:14px 0 10px}
+.card p{color:var(--muted)}
+.card-visual{margin-top:32px;background:var(--surface-2);border-radius:16px;padding:36px 20px}
+.card-visual .shots{--n:2;--w:200px;--gap:16px}
+.trust{margin-top:40px;text-align:center;font-weight:500;color:var(--muted)}
+.trust b{color:var(--text)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.card{padding:26px}.card-visual{padding:24px 14px}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step .shot{margin-bottom:28px}
+.step .phone{max-width:220px;margin-inline:auto}
+.step-text{border-top:1px solid var(--line);padding-top:22px;position:relative}
+.step-text::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--primary)}
+.step .n{font:400 2.4rem var(--serif);color:var(--primary)}
+.step h4{font:600 .85rem var(--sans);letter-spacing:.14em;margin:4px 0 8px}
+.step p{color:var(--muted);font-size:.96rem}
+@media (max-width:960px){.flow{grid-template-columns:1fr 1fr;row-gap:56px}}
+
+/* split */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.split.rev .split-text{order:2}
+.stmts{margin-top:28px;display:grid;gap:14px}
+.stmts li{list-style:none;padding-left:30px;position:relative;font-size:1.06rem}
+.stmts li::before{content:"";position:absolute;left:0;top:.62em;width:16px;height:2px;background:var(--primary)}
+.split .shots{--n:2;--w:240px}
+.split .shots.three{--n:3;--w:200px;--gap:16px}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:48px}.split.rev .split-text{order:0}.split .shots{--w:180px;--gap:14px}.split .shots.three{--w:150px;--gap:10px}}
+
+/* promises */
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.promise{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.promise .n{font:600 .76rem var(--sans);color:var(--primary);letter-spacing:.1em}
+.promise p{margin-top:8px;font:400 1.06rem/1.35 var(--serif)}
+.promise.wide{grid-column:span 2;background:var(--teal);color:#fff;border:0}
+.promise.wide .n{color:rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){.promise.wide{color:#0F1E1E}.promise.wide .n{color:rgba(0,0,0,.55)}}
+@media (max-width:560px){.promises{grid-template-columns:1fr}.promise.wide{grid-column:auto}}
+
+/* dark row */
+.dark-row{background:#15120F;color:#F2EBE1}
+.dark-row .lead{color:#B3A89A}
+.dark-row em{color:#E08A5B}
+.dark-row .eyebrow{color:#E08A5B}
+.dark-row .shot figcaption{color:#B3A89A}
+.dark-row .shot figcaption b{color:#F2EBE1}
+.dark-row .phone{box-shadow:0 0 0 1px #3A322A,0 30px 60px -30px #000}
+.dark-row .shots{--n:3;--w:250px;--gap:28px}
+@media (max-width:860px){.dark-row .shots{--w:150px;--gap:10px}}
+
+/* every screen */
+.device-wrap{max-width:900px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface)}
+.tile .big{font:600 2.4rem/1 var(--serif);color:var(--primary)}
+.tile .eyebrow{display:block;margin:16px 0 8px;color:var(--text)}
+.tile p{color:var(--muted);font-size:.95rem}
+@media (max-width:960px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+
+/* year in books */
+.year{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.sharecard{width:300px}
+@media (max-width:860px){.year{grid-template-columns:1fr}.sharecard{width:min(300px,80vw);margin-inline:auto}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.calc-in{padding:40px;display:grid;gap:30px}
+.calc label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:10px}
+.calc label output{font:600 1.1rem var(--serif);color:var(--primary)}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.calc-out{background:var(--band);color:var(--band-text);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.calc-out .eyebrow{color:#E08A5B}
+.calc-out .result{font:600 clamp(2.4rem,5vw,3.6rem)/1.05 var(--serif);margin:14px 0 8px}
+.calc-out p{color:var(--band-muted)}
+.calc-out dl{display:grid;grid-template-columns:1fr auto;gap:10px 20px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.95rem}
+.calc-out dt{color:var(--band-muted)}.calc-out dd{font-weight:600;text-align:right}
+.small{font-size:.82rem;color:var(--muted);margin-top:16px;text-align:center}
+@media (max-width:860px){.calc{grid-template-columns:1fr}.calc-in,.calc-out{padding:28px}}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.price{border:1px solid var(--line);border-radius:var(--radius);padding:36px;background:var(--surface);display:flex;flex-direction:column;position:relative}
+.price.hot{border:2px solid var(--primary);box-shadow:var(--shadow)}
+.price .tag{position:absolute;top:-13px;left:36px;background:var(--primary);color:var(--on-primary);font:600 .7rem var(--sans);letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.price .amt{font:600 3rem/1 var(--serif);margin:18px 0 4px}
+.price .per{color:var(--muted);font-size:.92rem}
+.price ul{list-style:none;margin:24px 0 30px;display:grid;gap:10px;flex:1}
+.price li{padding-left:26px;position:relative;font-size:.97rem}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:600}
+.price .btn{justify-content:center}
+@media (max-width:860px){.prices{grid-template-columns:1fr;gap:28px}}
+
+/* cta */
+.cta{background:var(--primary);color:var(--on-primary);border-radius:32px;padding:80px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.cta h2 em{color:inherit;opacity:.85}
+.cta p{opacity:.85;margin-top:18px;font-size:1.1rem}
+.cta .btn-primary{background:var(--on-primary);color:var(--primary)}
+.cta .btn-ghost{border-color:currentColor;color:inherit}
+.cta ul{list-style:none;display:grid;gap:14px}
+.cta h4{font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+.cta li{padding-left:28px;position:relative;font-size:1.05rem}
+.cta li::before{content:"→";position:absolute;left:0}
+@media (max-width:860px){.cta{grid-template-columns:1fr;padding:50px 28px}}
+
+/* footer */
+footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot p{color:var(--muted);margin-top:14px;max-width:32ch;font-size:.95rem}
+.foot h5{font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:.95rem;color:var(--muted)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--text)}
+.legal{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.88rem}
+.legal b{color:var(--text);font-weight:600}
+@media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+
+/* ---------- motion layer ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.progress{position:fixed;inset:0 0 auto;height:3px;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--primary),#E9B44C,var(--teal));z-index:20;pointer-events:none}
+nav{transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 12px 30px -20px rgba(60,35,15,.45)}
+.nav-links a{position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--primary);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{color:var(--text)}
+
+/* hero ambience: drifting colour, rising letters */
+.hero,.band,.cta{position:relative;isolation:isolate;overflow:hidden}
+.blob{position:absolute;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.42;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.blob.b1{width:440px;height:440px;background:color-mix(in srgb,var(--primary) 60%,transparent);top:-140px;right:6%}
+.blob.b2{width:360px;height:360px;background:color-mix(in srgb,var(--teal) 50%,transparent);bottom:-160px;right:32%;animation-duration:23s;animation-delay:-7s}
+.blob.b3{width:300px;height:300px;background:color-mix(in srgb,#E9B44C 55%,transparent);top:28%;left:-110px;animation-duration:27s;animation-delay:-3s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-35px) scale(1.1)}100%{transform:translate(-35px,30px) scale(.94)}}
+.glyphs{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glyph{position:absolute;bottom:-80px;font-family:var(--serif);line-height:1;color:var(--primary);opacity:0;animation:rise linear infinite}
+.band .glyph{color:var(--band-text)}
+.cta .glyph{color:var(--on-primary)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%,85%{opacity:var(--o,.14)}100%{transform:translateY(-900px) rotate(var(--r,40deg));opacity:0}}
+
+/* hero entrance */
+.h-line{display:inline-block;animation:lineUp 1s cubic-bezier(.2,.7,.2,1) both}
+em.h-line{animation-delay:.16s}
+.hero .eyebrow,.hero .lead,.hero .btn-row,.hero .scroll-cue{animation:lineUp 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.3s}.hero .btn-row{animation-delay:.42s}.hero .scroll-cue{animation-delay:.56s}
+@keyframes lineUp{from{opacity:0;transform:translateY(32px);filter:blur(6px)}}
+.rotator{display:inline-block;transition:opacity .35s,transform .35s,filter .35s}
+.rotator.out{opacity:0;transform:translateY(-10px);filter:blur(4px)}
+
+/* hero phones float; chips hover around them */
+.hero-visual{position:relative;transform:translate3d(calc(var(--px,0) * -22px),calc(var(--py,0) * -22px + var(--sy,0px)),0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero .shot{animation:bob 6s ease-in-out infinite}
+.hero .shot:nth-child(2){margin-top:56px;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -16px}}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow);font:600 .85rem/1.25 var(--sans);white-space:nowrap;
+  transform:translate(calc(var(--px,0) * 38px),calc(var(--py,0) * 38px));transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  animation:pop .7s cubic-bezier(.2,.9,.3,1.3) var(--d,.8s) both,bob 5s ease-in-out var(--bd,0s) infinite}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.chip i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--surface-2);font-size:1rem}
+.chip.c1{top:10%;left:-40px;--d:.8s;--bd:-1s}
+.chip.c2{top:50%;right:-30px;--d:1.05s;--bd:-2.5s;animation-duration:.7s,6.5s}
+.chip.c3{bottom:2%;left:6%;--d:1.3s;--bd:-4s;animation-duration:.7s,5.5s}
+@keyframes pop{from{opacity:0;scale:.6}}
+@media (max-width:860px){.chip{font-size:.74rem;padding:7px 10px 7px 7px}.chip i{width:26px;height:26px}.chip.c1{left:-4px}.chip.c2{right:-4px}.hero .shot:nth-child(2){margin-top:36px}}
+
+/* ticker */
+.marquee{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:20px 0}
+.marquee-track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;gap:44px;padding-right:44px}
+.marquee-group span{display:flex;align-items:center;gap:44px;font:400 1.3rem var(--serif);white-space:nowrap}
+.marquee-group span::after{content:"✦";color:var(--primary);font-size:.85rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* tilt and sheen on screenshots (pointer devices only, set by script) */
+.phone,.tablet{position:relative}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tilt.active{transition:transform .1s linear}
+.phone::after,.tablet::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 55%);opacity:0;transition:opacity .3s}
+.tilt.active::after{opacity:1}
+
+/* cards lift, with a spotlight that follows the cursor */
+.glow{isolation:isolate}
+.card,.tile,.price,.promise{position:relative;transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover,.tile:hover,.price:hover,.promise:hover{translate:0 -6px;box-shadow:var(--shadow)}
+.glow::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--primary) 16%,transparent),transparent 65%);opacity:0;transition:opacity .35s}
+.glow:hover::before{opacity:1}
+.btn{transition:transform .15s,background .15s,translate .3s cubic-bezier(.2,.7,.2,1)}
+
+/* dark row: phones fan out as it scrolls in (--t: 1 → 0) */
+.dark-row .shot{transition:translate .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.dark-row .shot:first-child{transform:translateX(calc(var(--t,0) * 55%)) rotate(calc(var(--t,0) * -9deg))}
+.dark-row .shot:nth-child(2){position:relative;z-index:1;transform:translateY(calc(var(--t,0) * -24px)) scale(calc(1 + var(--t,0) * .06))}
+.dark-row .shot:last-child{transform:translateX(calc(var(--t,0) * -55%)) rotate(calc(var(--t,0) * 9deg))}
+
+.cta{background:linear-gradient(120deg,var(--primary),color-mix(in srgb,var(--primary) 72%,#E9B44C),var(--primary));background-size:220% 220%;animation:sheen 14s ease-in-out infinite}
+@keyframes sheen{50%{background-position:100% 50%}}
+.result.bump{animation:bump .4s ease}
+@keyframes bump{40%{scale:1.06}}
+
+/* floating back-to-top with a reading-progress ring */
+.totop{position:fixed;right:22px;bottom:22px;z-index:15;width:52px;height:52px;border-radius:50%;border:0;background:var(--surface);color:var(--text);box-shadow:var(--shadow);display:grid;place-items:center;font:600 1.15rem var(--sans);cursor:pointer;opacity:0;translate:0 20px;scale:.8;pointer-events:none;transition:opacity .3s,translate .3s,scale .3s}
+.totop.show{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.totop:hover{scale:1.08}
+.totop svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.totop circle{fill:none;stroke-width:3}
+.totop .track{stroke:var(--line)}
+.totop .bar{stroke:var(--primary);stroke-linecap:round;stroke-dasharray:150.8px;stroke-dashoffset:calc(150.8px * (1 - var(--sp,0)))}
+
+/* reveal (only when JavaScript runs) */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+.js .reveal.from-left{transform:translateX(-56px)}
+.js .reveal.from-right{transform:translateX(56px)}
+.js .reveal.zoom{transform:scale(.9)}
+.js .reveal.in{opacity:1;transform:none}
+/* screenshots and promises inside a revealed block arrive one after another */
+.js .reveal .shot,.js .reveal.shots .shot,.js .reveal .promise{opacity:0;translate:0 34px;transition:opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transition-delay:calc(var(--i,0) * 110ms + .15s)}
+.js .reveal.in .shot,.js .reveal.in.shots .shot,.js .reveal.in .promise{opacity:1;translate:0 0}
+.js .reveal.in .promise:hover{translate:0 -6px;transition-delay:0s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}
+  .js .reveal,.js .reveal .shot,.js .reveal .promise{opacity:1;transform:none;translate:none}
+  .marquee-track{width:auto;justify-content:center}
+  .marquee-group{flex-wrap:wrap;justify-content:center;row-gap:10px;padding:0 20px}
+  .glyphs,.blob{display:none}
+  html{scroll-behavior:auto}.btn:hover{transform:none}
+}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/img/icon.png" alt="">Kitabkhana</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#promises">Our promises</a>
+      <a href="#pace">Pace</a>
+      <a href="#price">Price</a>
+    </div>
+    <a class="btn btn-ghost" href="https://github.com/Perzival07/Kitabkhana">GitHub</a>
+    <a class="btn btn-primary" href="https://github.com/Perzival07/Kitabkhana/releases/latest/download/kitabkhana.apk">Download</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- Hero -->
+<header class="hero" data-glyphs="18">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Kitabkhana · <span class="sr-only">“house of books”</span><span class="rotator" aria-hidden="true">“house of books”</span></span>
+      <h1 style="margin-top:20px"><span class="h-line">Every book you own.</span><br><em class="h-line">Always within reach.</em></h1>
+      <p class="lead">A private home library and reading tracker. Know what you own, where it is, and who has it, with no internet and no account.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/Perzival07/Kitabkhana/releases/latest/download/kitabkhana.apk">⬇ Download for Android</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE</div>
+    </div>
+    <div class="hero-visual">
+      <div class="shots">
+        <figure class="shot"><div class="phone"><img src="assets/img/library-grid.png" alt="Library screen showing book covers in a grid"></div></figure>
+        <figure class="shot"><div class="phone"><img src="assets/img/reading.png" alt="Reading screen with the current book, page progress and today’s pages"></div></figure>
+      </div>
+      <div class="chip c1" aria-hidden="true"><i>✓</i><div>You own this<small>Study desk · shelf 2</small></div></div>
+      <div class="chip c2" aria-hidden="true"><i>🔥</i><div>12-day streak<small>24 pages today</small></div></div>
+      <div class="chip c3" aria-hidden="true"><i>📚</i><div>Due back Friday<small>Lent to a friend</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-group"><span>Scan a barcode</span><span>Scan a whole shelf</span><span>Lend with due dates</span><span>Find any book in a second</span><span>Keep a reading streak</span><span>Snap a quote</span><span>Works offline</span><span>English · हिन्दी · বাংলা</span></div>
+  </div>
+</div>
+
+<!-- Problem band -->
+<section class="band center" data-glyphs="12">
+  <div class="wrap reveal">
+    <h2>You remember every story. <span>You don’t remember which shelf, or who borrowed it.</span></h2>
+    <p class="lead">Kitabkhana keeps your whole library on your phone. It never leaves your device unless you send it somewhere.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="https://github.com/Perzival07/Kitabkhana/releases/latest/download/kitabkhana.apk">Get Kitabkhana, free</a></div>
+  </div>
+</section>
+
+<!-- Two numbered cards -->
+<section id="features">
+  <div class="wrap">
+    <div class="center head reveal">
+      <span class="eyebrow">Two places it helps most</span>
+      <h2>In the bookshop, and at home.</h2>
+    </div>
+    <div class="duo">
+      <article class="card reveal">
+        <span class="num">01 · In the shop</span>
+        <h3>Never buy the same book twice.</h3>
+        <p>Scan a barcode and get an answer at once: you own it (and where it is), it’s another edition, it’s on your wishlist, or a friend has it. Works offline.</p>
+        <div class="card-visual">
+          <div class="shots">
+            <figure class="shot"><div class="phone"><img src="assets/img/scan.png" alt="Barcode scanner"></div><figcaption>Point at the barcode</figcaption></figure>
+            <figure class="shot"><div class="phone"><img src="assets/img/scan-verdict.png" alt="Scan result: You own this, on Study desk"></div><figcaption>“You own this, on Study desk”</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <span class="num">02 · At home</span>
+        <h3>Know who has your books.</h3>
+        <p>Lend and borrow with due dates and reminders, and see at a glance what’s overdue. A returned book goes back to its own shelf by itself.</p>
+        <div class="card-visual">
+          <div class="shots">
+            <figure class="shot"><div class="phone"><img src="assets/img/lend-sheet.png" alt="Lend this book form with a friend’s name and due date"></div><figcaption>Lend in a few taps</figcaption></figure>
+            <figure class="shot"><div class="phone"><img src="assets/img/loans-overdue.png" alt="Loans screen showing an overdue book"></div><figcaption>See what’s overdue</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="trust reveal"><b>No account</b> · <b>No ads</b> · <b>No tracking</b> · Your library stays on your device</p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="head reveal" style="max-width:640px">
+      <span class="eyebrow">How it works</span>
+      <h2>From a pile of books to a library you can search.</h2>
+    </div>
+    <div class="flow">
+      <div class="step reveal">
+        <figure class="shot"><div class="phone"><img src="assets/img/add-entry.png" alt="Add a book: scan, scan a shelf, type ISBN, search or enter manually"></div></figure>
+        <div class="step-text"><span class="n">01</span><h4>ADD</h4><p>Scan a barcode, scan a whole shelf, type an ISBN, search by title, or enter it by hand.</p></div>
+      </div>
+      <div class="step reveal">
+        <figure class="shot"><div class="phone"><img src="assets/img/locations.png" alt="Locations: living room shelf, study desk, bedroom shelf, storage box"></div></figure>
+        <div class="step-text"><span class="n">02</span><h4>PLACE</h4><p>Give every book a home: a shelf, a desk, a box under the bed.</p></div>
+      </div>
+      <div class="step reveal">
+        <figure class="shot"><div class="phone"><img src="assets/img/library-search.png" alt="Searching the library"></div></figure>
+        <div class="step-text"><span class="n">03</span><h4>FIND</h4><p>Search, filter and sort your whole library in a second.</p></div>
+      </div>
+      <div class="step reveal">
+        <figure class="shot"><div class="phone"><img src="assets/img/book-detail.png" alt="Book page with status, page progress and location"></div></figure>
+        <div class="step-text"><span class="n">04</span><h4>READ</h4><p>Mark what you’re reading, log your page, and see when you’ll finish.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Add books -->
+<section>
+  <div class="wrap split">
+    <div class="split-text reveal">
+      <span class="eyebrow">Adding books</span>
+      <h2 style="margin-top:16px">A whole shelf in <em>one go.</em></h2>
+      <ul class="stmts">
+        <li>Scan one barcode after another and add them all at once.</li>
+        <li>No barcode? Search the Open Library catalogue by title.</li>
+        <li>Cover, author and page count fill in for you. Duplicates are caught before saving.</li>
+      </ul>
+    </div>
+    <div class="shots three reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/add-entry.png" alt="Five ways to add a book"></div><figcaption>Five ways to add</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/add-batch.png" alt="Scan a shelf screen"></div><figcaption>Scan a shelf</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/add-search.png" alt="Search by title results"></div><figcaption>Search by title</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Book page -->
+<section class="alt">
+  <div class="wrap split rev">
+    <div class="split-text reveal">
+      <span class="eyebrow">Every book, its own page</span>
+      <h2 style="margin-top:16px">Everything about a book, <em>in one place.</em></h2>
+      <ul class="stmts">
+        <li>Status, rating, page progress and where it lives.</li>
+        <li>Lend, move, edit or share from one row of buttons.</li>
+        <li>Series show which volumes you have, and which are missing.</li>
+      </ul>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/book-detail.png" alt="Middlemarch book page"></div><figcaption>Progress and place</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/book-detail-series.png" alt="Jo’s Boys book page showing the series with a missing volume"></div><figcaption>Series, with gaps</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Reading -->
+<section>
+  <div class="wrap split">
+    <div class="split-text reveal">
+      <span class="eyebrow">Reading tracker</span>
+      <h2 style="margin-top:16px">Read a little. <em>See it add up.</em></h2>
+      <ul class="stmts">
+        <li>A daily streak and a 7-day pages chart.</li>
+        <li>Set a yearly goal and see whether you’re on pace.</li>
+        <li>Look back by month, week, genre and author.</li>
+      </ul>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/stats.png" alt="Your reading year: goal ring, books per month, pages per week"></div><figcaption>Your reading year</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/goal-sheet.png" alt="Setting the number of books to finish this year"></div><figcaption>Set a yearly goal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Quotes -->
+<section class="alt">
+  <div class="wrap split rev">
+    <div class="split-text reveal">
+      <span class="eyebrow">Snap a quote</span>
+      <h2 style="margin-top:16px">Keep the lines <em>you love.</em></h2>
+      <ul class="stmts">
+        <li>Photograph a page, then tap the lines you want to keep.</li>
+        <li>Text is read on your phone. The photo is never kept.</li>
+        <li>Share any quote as a clean image card.</li>
+      </ul>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/quote-capture.png" alt="Snap a quote: take a photo or choose one"></div><figcaption>Snap a page</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/quotes.png" alt="List of saved quotes"></div><figcaption>All your quotes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Year in books -->
+<section>
+  <div class="wrap year">
+    <div class="reveal">
+      <span class="eyebrow">Year in books</span>
+      <h2 style="margin-top:16px">Your year, <em>on one card.</em></h2>
+      <p class="lead" style="margin-top:18px">Books finished, pages read, your longest streak, favourite genre and most-read author. Share it with friends in one tap.</p>
+    </div>
+    <figure class="sharecard reveal zoom"><img src="assets/img/year-review.png" alt="My 2026 in books: 24 books finished, 7,412 pages read"></figure>
+  </div>
+</section>
+
+<!-- Dark mode -->
+<section class="dark-row center">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lamp mode</span>
+      <h2>Made for reading <em>at night.</em></h2>
+      <p class="lead">A warm dark theme that follows your phone, or that you choose yourself.</p>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/dark-library.png" alt="Library in dark mode"></div><figcaption><b>Library</b></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/dark-reading.png" alt="Reading screen in dark mode"></div><figcaption><b>Reading</b></figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/dark-stats.png" alt="Stats in dark mode"></div><figcaption><b>Stats</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Promises -->
+<section id="promises">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">7 promises</span>
+      <h2 style="margin-top:16px">Quiet, and <em>yours.</em></h2>
+      <div class="promises">
+        <div class="promise wide"><span class="n">01</span><p>Your library lives on your device. There is no server holding a copy.</p></div>
+        <div class="promise"><span class="n">02</span><p>No account, no sign-up, no email.</p></div>
+        <div class="promise"><span class="n">03</span><p>No ads and no analytics.</p></div>
+        <div class="promise"><span class="n">04</span><p>Everything you own works offline.</p></div>
+        <div class="promise"><span class="n">05</span><p>Backups you control, weekly and automatic.</p></div>
+        <div class="promise"><span class="n">06</span><p>200% text, screen readers, dark mode.</p></div>
+        <div class="promise"><span class="n">07</span><p>Free and open source, GPL-3.0.</p></div>
+      </div>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="phone"><img src="assets/img/onboarding-3.png" alt="Your books stay with you: no account, no sign-up and no tracking"></div><figcaption>No account, ever</figcaption></figure>
+      <figure class="shot"><div class="phone"><img src="assets/img/settings-more.png" alt="Settings: back up, automatic weekly backup, export as CSV, erase all data"></div><figcaption>Backup, export, erase</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Every screen -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center head reveal">
+      <span class="eyebrow">Every screen</span>
+      <h2>Phone, tablet, or the web.</h2>
+      <p class="lead">On a bigger screen, your library and the book you picked sit side by side.</p>
+    </div>
+    <div class="device-wrap reveal zoom"><div class="tablet"><img src="assets/img/wide-library-selected.png" alt="Kitabkhana on a tablet: library grid beside the selected book"></div></div>
+    <div class="tiles">
+      <div class="tile reveal"><div class="big">0</div><span class="eyebrow">Servers</span><p>No backend at all. Book lookups go straight to Open Library.</p></div>
+      <div class="tile reveal"><div class="big">3</div><span class="eyebrow">Languages</span><p>English, हिन्दी and বাংলা, switchable inside the app.</p></div>
+      <div class="tile reveal"><div class="big">3</div><span class="eyebrow">Platforms</span><p>Android, iOS, and the web as an installable offline app.</p></div>
+      <div class="tile reveal"><div class="big">1</div><span class="eyebrow">Weekly backup</span><p>Automatic, on your device, with merge-or-replace restore.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pace calculator -->
+<section id="pace">
+  <div class="wrap">
+    <div class="center head reveal">
+      <span class="eyebrow">Try it</span>
+      <h2>How many books could you finish this year?</h2>
+      <p class="lead">Kitabkhana predicts your finish date from your own pace. Here’s a taste.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div><label for="ppd">Pages a day <output id="ppdO">20</output></label><input id="ppd" type="range" min="5" max="150" step="5" value="20"></div>
+        <div><label for="len">Pages in a typical book <output id="lenO">320</output></label><input id="len" type="range" min="100" max="900" step="20" value="320"></div>
+        <div><label for="days">Days you read each week <output id="daysO">5</output></label><input id="days" type="range" min="1" max="7" step="1" value="5"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="eyebrow">At this pace</span>
+        <div class="result"><span id="books">16</span> books a year</div>
+        <p>That’s one book roughly every <b id="every">23</b> days.</p>
+        <dl>
+          <dt>Pages a year</dt><dd id="ppy">5,200</dd>
+          <dt>Pages a month</dt><dd id="ppm">433</dd>
+          <dt>Next book finished</dt><dd id="next">—</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="small">A rough estimate. The app uses your real reading history.</p>
+  </div>
+</section>
+
+<!-- Price -->
+<section id="price" class="alt">
+  <div class="wrap">
+    <div class="center head reveal">
+      <span class="eyebrow">Price</span>
+      <h2>Free. Every feature, for everyone.</h2>
+      <p class="lead">There’s no paid tier and no ads. If it helps you, you can chip in.</p>
+    </div>
+    <div class="prices">
+      <div class="price reveal">
+        <span class="eyebrow">The app</span>
+        <div class="amt">₹0</div><span class="per">forever</span>
+        <ul><li>Every feature included</li><li>Android, iOS and web</li><li>No account, no ads</li></ul>
+        <a class="btn btn-ghost" href="https://github.com/Perzival07/Kitabkhana/releases/latest/download/kitabkhana.apk">Download</a>
+      </div>
+      <div class="price hot reveal">
+        <span class="tag">MOST LOVED</span>
+        <span class="eyebrow">Buy me a coffee</span>
+        <div class="amt">Any</div><span class="per">one-off, on Ko-fi</span>
+        <ul><li>Keeps the app free</li><li>Pays for new features</li><li>Completely optional</li></ul>
+        <a class="btn btn-primary" href="https://ko-fi.com/perzival07">Support on Ko-fi</a>
+      </div>
+      <div class="price reveal">
+        <span class="eyebrow">Sponsor</span>
+        <div class="amt">Monthly</div><span class="per">on GitHub Sponsors</span>
+        <ul><li>Steady support for the project</li><li>Shown on GitHub</li><li>Cancel any time</li></ul>
+        <a class="btn btn-ghost" href="https://github.com/sponsors/Perzival07">Sponsor on GitHub</a>
+      </div>
+    </div>
+    <p class="small">Starring the repo or reporting a bug helps too.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta reveal" data-glyphs="10">
+      <div>
+        <h2>Your books deserve <em>a home.</em></h2>
+        <p>Install Kitabkhana and add your first shelf in a minute.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/Perzival07/Kitabkhana/releases/latest/download/kitabkhana.apk">Download for Android</a>
+          <a class="btn btn-ghost" href="https://github.com/Perzival07/Kitabkhana">View the source</a>
+        </div>
+      </div>
+      <div>
+        <h4>With Kitabkhana, you can</h4>
+        <ul>
+          <li>Check in a shop whether you already own a book</li>
+          <li>Find any book on any shelf in seconds</li>
+          <li>Get every lent book back, on time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><img src="assets/img/icon.png" alt="">Kitabkhana</a>
+        <p>A private home for the books you own, lend and love.</p>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#promises">Our promises</a></li><li><a href="#price">Price</a></li></ul></div>
+      <div><h5>Project</h5><ul><li><a href="https://github.com/Perzival07/Kitabkhana">Source code</a></li><li><a href="https://github.com/Perzival07/Kitabkhana/releases">All releases</a></li><li><a href="https://github.com/Perzival07/Kitabkhana/issues">Report a bug</a></li><li><a href="https://github.com/Perzival07/Kitabkhana/blob/main/LICENSE">Licence (GPL-3.0)</a></li></ul></div>
+      <div><h5>Support</h5><ul><li><a href="https://ko-fi.com/perzival07">Ko-fi</a></li><li><a href="https://github.com/sponsors/Perzival07">GitHub Sponsors</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Koustav Das · Free and open source under GPL-3.0</span>
+      <span>Made with care by <b>Koustav Das</b></span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="track" cx="26" cy="26" r="24"/><circle class="bar" cx="26" cy="26" r="24"/></svg><span aria-hidden="true">↑</span></button>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const root = document.documentElement;
+const $ = id => document.getElementById(id);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+
+// Split sections slide in from the side they sit on.
+$$('.split').forEach(split => {
+  const rev = split.classList.contains('rev');
+  [...split.children].filter(c => c.classList.contains('reveal')).forEach(c => {
+    const isText = !c.classList.contains('shots');
+    c.classList.add(isText !== rev ? 'from-left' : 'from-right');
+  });
+});
+// Siblings arrive one after another.
+$$('.duo,.flow,.tiles,.prices').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--delay', i * 110 + 'ms')));
+$$('.shots,.promises').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08});
+$$('.reveal').forEach(el => io.observe(el));
+
+if (!reduce) {
+  // Letters in English, Hindi and Bengali drift upward behind some sections.
+  const chars = ['ক', 'খ', 'অ', 'ব', 'ই', 'क', 'ख', 'अ', 'ब', 'इ', 'A', 'K', 'B', '¶', '✦', '“', '”', '&'];
+  $$('[data-glyphs]').forEach(host => {
+    const layer = document.createElement('div');
+    layer.className = 'glyphs';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < +host.dataset.glyphs; i++) {
+      const g = document.createElement('span');
+      g.className = 'glyph';
+      g.textContent = chars[Math.floor(Math.random() * chars.length)];
+      g.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;font-size:${(18 + Math.random() * 46).toFixed(0)}px;` +
+        `animation-duration:${(16 + Math.random() * 18).toFixed(1)}s;animation-delay:${(-Math.random() * 30).toFixed(1)}s;` +
+        `--r:${((Math.random() - .5) * 120).toFixed(0)}deg;--o:${(.06 + Math.random() * .12).toFixed(2)}`;
+      layer.appendChild(g);
+    }
+    host.prepend(layer);
+  });
+
+  // Endless ticker: a second copy follows the first.
+  const group = document.querySelector('.marquee-group');
+  if (group) { const copy = group.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); group.after(copy); }
+
+  // The name, in each of the app's languages.
+  const rot = document.querySelector('.rotator');
+  const names = ['“house of books”', 'किताबख़ाना', 'কিতাবখানা'];
+  let k = 0;
+  setInterval(() => {
+    rot.classList.add('out');
+    setTimeout(() => { k = (k + 1) % names.length; rot.textContent = names[k]; rot.classList.remove('out'); }, 350);
+  }, 2800);
+}
+
+if (fine && !reduce) {
+  // Screenshots tilt toward the cursor, with a soft sheen.
+  $$('.phone,.tablet,.sharecard img').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((.5 - y) * 16).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      el.classList.add('active');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.classList.remove('active');
+    });
+  });
+
+  // Cards: a spotlight follows the cursor.
+  $$('.card,.tile,.price,.promise').forEach(el => {
+    el.classList.add('glow');
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Buttons lean toward the cursor.
+  $$('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * .2).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+  });
+
+  // Hero depth: phones and chips drift against the cursor at different rates.
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+}
+
+// Scroll: progress bar and ring, nav shadow, back-to-top, hero parallax, dark-row fan.
+const nav = document.querySelector('nav');
+const totop = document.querySelector('.totop');
+const heroVisual = document.querySelector('.hero-visual');
+const dark = document.querySelector('.dark-row');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = scrollY, max = root.scrollHeight - innerHeight;
+  root.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+  nav.classList.toggle('scrolled', y > 10);
+  totop.classList.toggle('show', y > innerHeight * .8);
+  if (reduce) return;
+  if (y < innerHeight * 1.5) heroVisual.style.setProperty('--sy', (y * .12).toFixed(1) + 'px');
+  const top = dark.getBoundingClientRect().top;
+  const t = Math.min(1, Math.max(0, (top - innerHeight * .15) / (innerHeight * .6)));
+  dark.style.setProperty('--t', t.toFixed(3));
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+addEventListener('resize', onScroll);
+onScroll();
+totop.addEventListener('click', () => scrollTo({top: 0}));
+
+// Underline the section you're in.
+const links = $$('.nav-links a');
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+// Pace calculator, with numbers that roll to their new value.
+const shown = {};
+function roll(id, to, format) {
+  const el = $(id), from = shown[id] ?? to;
+  cancelAnimationFrame(el._raf);
+  if (reduce || from === to) { shown[id] = to; el.textContent = format(to); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / 450), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+    shown[id] = v; el.textContent = format(v);
+    if (k < 1) el._raf = requestAnimationFrame(step);
+  };
+  el._raf = requestAnimationFrame(step);
+}
+const result = document.querySelector('.result');
+function calc() {
+  const ppd = +$('ppd').value, len = +$('len').value, days = +$('days').value;
+  $('ppdO').textContent = ppd; $('lenO').textContent = len; $('daysO').textContent = days;
+  const perYear = ppd * days * 52;
+  const books = perYear / len;
+  const everyDays = 365 / books;
+  roll('books', books, b => b >= 10 ? fmt(b) : b.toFixed(1).replace(/\.0$/, ''));
+  $('every').textContent = everyDays < 2 ? everyDays.toFixed(1) : fmt(everyDays);
+  roll('ppy', perYear, fmt);
+  roll('ppm', perYear / 12, fmt);
+  const d = new Date(); d.setDate(d.getDate() + Math.ceil(everyDays));
+  $('next').textContent = d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+}
+function bump() { if (reduce) return; result.classList.remove('bump'); void result.offsetWidth; result.classList.add('bump'); }
+['ppd', 'len', 'days'].forEach(id => { $(id).addEventListener('input', calc); $(id).addEventListener('change', bump); });
+calc();
+</script>
+</body>
+</html>

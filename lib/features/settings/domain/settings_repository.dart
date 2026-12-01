@@ -12,6 +12,7 @@ abstract interface class SettingsRepository {
   Future<AppSettings> load();
 
   Future<Result<void>> setTheme(ThemePreference value);
+  Future<Result<void>> setLanguage(AppLanguage value);
   Future<Result<void>> setLibraryView(LibraryView value);
   Future<Result<void>> setGridDensity(GridDensity value);
 

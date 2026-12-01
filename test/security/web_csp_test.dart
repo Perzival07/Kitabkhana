@@ -49,8 +49,8 @@ void main() {
     expect(d['base-uri'], <String>["'self'"]);
   });
 
-  test('the only third parties are Open Library, Google Books and their '
-      'cover hosts', () {
+  test('the only third parties are the book catalogues and their cover '
+      'hosts', () {
     final hosts = RegExp(r'https://[^\s;]+')
         .allMatches(meta!.group(1)!)
         .map((m) => m.group(0)!)
@@ -63,6 +63,13 @@ void main() {
       'https://www.googleapis.com',
       'https://books.google.com',
       'https://books.googleusercontent.com',
+      // The last ISBN fallback, and its edition covers.
+      'https://inventaire.io',
+      // "About this book", only when the reader asks on a book page.
+      'https://query.wikidata.org',
+      'https://en.wikipedia.org',
+      'https://hi.wikipedia.org',
+      'https://bn.wikipedia.org',
     });
     expect(directives()['connect-src'], containsAll(hosts));
     expect(directives()['img-src'], contains('https://covers.openlibrary.org'));
@@ -87,8 +94,14 @@ void main() {
     expect(found, isNotEmpty);
     // Opened in the browser (a new tab on the web), never fetched by the
     // app, so they need no connect-src entry.
-    const linksOnly = <String>{'https://ko-fi.com'};
-    for (final host in found.difference(linksOnly)) {
+    const linksOnly = <String>{
+      'https://ko-fi.com',
+      'https://www.gutenberg.org',
+    };
+    // Refuse browser requests (no CORS), so the web app never calls them and
+    // links to a search on the site instead (BookExtrasService).
+    const nativeOnly = <String>{'https://gutendex.com', 'https://librivox.org'};
+    for (final host in found.difference(linksOnly).difference(nativeOnly)) {
       expect(allowed, contains(host), reason: '$host is contacted but blocked');
     }
   });

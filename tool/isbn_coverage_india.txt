@@ -1,0 +1,85 @@
+# ISBNs for tool/isbn_coverage.dart — one book per line: isbn | group | note
+#
+# Fill this with ISBNs copied from real books (the back cover or the barcode),
+# not from a website: books that are online are the ones most likely to be
+# found already, so they would flatter the result. Aim for 30–50 books, about
+# evenly across these groups:
+#
+#   en-big    English, big publisher (Penguin India, HarperCollins, Rupa…)
+#   en-small  English, small or regional publisher, textbooks, guides
+#   bn-big    Bengali, established house (Ananda, Dey's, Mitra & Ghosh…)
+#   bn-small  Bengali, small press or local publisher
+#   hi-big    Hindi, established house (Rajkamal, Vani, Bharatiya Jnanpith…)
+#   hi-small  Hindi, small press or local publisher
+#
+# Indian ISBNs usually start 978-81 or 978-93. Books with no ISBN cannot be
+# looked up at all; note how many of those you came across, because that gap
+# is as real as a miss.
+#
+# Example lines (replace with your own):
+# 978-81-xxxx-xxx-x | bn-big   | Ananda novel
+# 9789xxxxxxxxx     | hi-small | Hindi poetry, small Delhi press
+
+# --- First sample, 2026-12-02: ISBNs taken from publisher and retailer pages
+# (penguin.co.in, exoticindiaart.com, flipkart, goodreads, abebooks,
+# blackwells), not from the catalogues under test. Books sold on international
+# sites are easier to find than the average Indian shelf, so treat this as an
+# upper bound and replace it with books from real shelves when you can.
+
+# English, big Indian publishers
+9780143066712 | en-big | The Middleman (Sankar, tr.) - Penguin
+9780143420859 | en-big | A Convenient Culprit - Penguin
+9780143421412 | en-big | Paperback Dreams - Penguin Metro Reads
+9780143420729 | en-big | Kindled Lives - Penguin Metro Reads
+9780143062226 | en-big | Wise and Other Wise - Sudha Murty
+9780143446651 | en-big | Kanshiram - Badri Narayan
+9780143427629 | en-big | Adoor Gopalakrishnan - Penguin
+9780143426066 | en-big | Penguin India 2016
+9788129124913 | en-big | My Journey - A.P.J. Abdul Kalam, Rupa
+9780670094974 | en-big | Unfinished - Priyanka Chopra
+
+# Bengali, established houses (Ananda, Dey's...)
+9788177568110 | bn-big | Ebu Gogo - Ananda
+9788177564803 | bn-big | Feluda Samagra - Ananda
+9788170662656 | bn-big | Boni - Shirshendu
+9788175220384 | bn-big | Rajarshi - Tagore
+9788177568196 | bn-big | Samaresh Basu Rachanabali 13 - Ananda
+9788177560190 | bn-big | Anya Basanta - Ananda
+9788172158798 | bn-big | Bengali hardcover 2013
+
+# Bengali, state academy and small presses
+9788199579392 | bn-small | Moti Nandy biography - Bangla Academy
+9789348245458 | bn-small | Ayodhyar Itihas - Chhaya Publications
+8177510517    | bn-small | Sukumar biography - Bangla Academy
+9788177511994 | bn-small | Jasim Uddin - Bangla Academy
+9788177511888 | bn-small | Manush Chittaranjan - Bangla Academy
+9788177511963 | bn-small | Brahmabandhab Upadhyay - Bangla Academy
+8186908331    | bn-small | Kazi Abdul Odud - Bangla Academy
+9788198055958 | bn-small | Cartooner Itbritto - Bangla Academy
+8177510428    | bn-small | Rabindranath Jibon O Sahitya - Bangla Academy
+8177511513    | bn-small | Amar Sahitya-Jibon - Bangla Academy
+9788177511901 | bn-small | Rabindranather Pallypunargathan Prayas - Bangla Academy
+9788198055903 | bn-small | Bangla Bhashay Adibasi Oitihya - Bangla Academy
+8177510916    | bn-small | Puratan Bangla Gadyagrantha Samkalan - Bangla Academy
+9788195715251 | bn-small | Quadrilingual Dictionary - Bangla Academy
+
+# Hindi, established houses (Rajkamal, Vani, Rajpal...)
+9789388183932 | hi-big | Pravas Aur Pravas - Rajkamal
+9789395328173 | hi-big | Rajkamal catalogue 2023
+9789381297001 | hi-big | Rajkamal catalogue 2023
+9789352291236 | hi-big | Deewar Mein Ek Khirkee - Vani
+9789350008188 | hi-big | Hum Kaun Hain - Vani
+9789387155602 | hi-big | Parinde - Nirmal Verma
+9789388434010 | hi-big | Hindi Novel Creation and Theory - Kohli
+9789350642238 | hi-big | Meri Priye Kahanian - Rajpal
+9789350641606 | hi-big | Rajpal 2018
+9789350643556 | hi-big | Rajpal 2015
+9789350642184 | hi-big | Rajpal 2014
+9789350643730 | hi-big | Rajpal 2015
+9788170289135 | hi-big | Rajpal 2016
+
+# Hindi, small presses
+9789367197820 | hi-small | Rang Badalte Kharbuje - National Book Trust
+9788192413396 | hi-small | Ehsaas Har Pal Hai - Akash, Delhi
+9789389563177 | hi-small | Kaun Thagwa Nagariya Lootal Ho
+9789386534682 | hi-small | Is Desh Main Military Sashan

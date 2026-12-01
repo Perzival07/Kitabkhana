@@ -1369,6 +1369,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsAppearance => 'रूप-रंग';
 
   @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get settingsLanguageSystem => 'फ़ोन की भाषा';
+
+  @override
+  String get settingsLanguageSystemHint => 'आपके फ़ोन की भाषा के अनुसार।';
+
+  @override
   String get settingsTheme => 'थीम';
 
   @override
@@ -2008,7 +2017,67 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aboutTagline => 'आपकी अपनी, उधार दी और प्यारी किताबों का निजी घर।';
 
   @override
-  String get aboutMadeWithCare => 'प्यार से बनाया';
+  String aboutMadeWithCare(String name) {
+    return '$name द्वारा प्यार से बनाया';
+  }
+
+  @override
+  String get extrasTitle => 'इस किताब के बारे में';
+
+  @override
+  String get extrasLookUp => 'ऑनलाइन खोजें';
+
+  @override
+  String get extrasLookUpBody =>
+      'Wikipedia, Wikidata, Open Library और मुफ़्त लाइब्रेरी में सार, सीरीज़ और मुफ़्त प्रतियाँ खोजें। सिर्फ़ किताब का ISBN या शीर्षक भेजा जाता है।';
+
+  @override
+  String get extrasLoading => 'खोज रहे हैं…';
+
+  @override
+  String get extrasNothing => 'इस किताब के बारे में और कुछ नहीं मिला।';
+
+  @override
+  String get extrasRefresh => 'फिर से खोजें';
+
+  @override
+  String get extrasFromWikipedia => 'Wikipedia पर और पढ़ें';
+
+  @override
+  String extrasFirstPublished(String year) {
+    return 'पहली बार $year में प्रकाशित';
+  }
+
+  @override
+  String get extrasSaveDetails => 'सीरीज़ और विधा इस किताब में सहेजें';
+
+  @override
+  String get extrasSaved => 'इस किताब में सहेजा गया';
+
+  @override
+  String get extrasFreeTitle => 'मुफ़्त में पढ़ें या सुनें';
+
+  @override
+  String get extrasGutenberg => 'Project Gutenberg पर पढ़ें';
+
+  @override
+  String get extrasStandardEbooks => 'Standard Ebooks पर खोजें';
+
+  @override
+  String get extrasOpenLibrary => 'Open Library पर पढ़ें';
+
+  @override
+  String get extrasBorrow => 'Internet Archive से उधार लें';
+
+  @override
+  String get extrasLibrivox => 'LibriVox पर सुनें';
+
+  @override
+  String get extrasSearchHint => 'उस साइट पर खोज खुलेगी';
+
+  @override
+  String get extrasFreeNote =>
+      'मुफ़्त और क़ानूनी: सार्वजनिक डोमेन की किताबें या लाइब्रेरी से उधार।';
 
   @override
   String get onboardingSkip => 'छोड़ें';

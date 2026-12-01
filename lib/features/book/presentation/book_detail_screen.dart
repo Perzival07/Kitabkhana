@@ -41,6 +41,7 @@ import '../../locations/presentation/location_name.dart';
 import '../../locations/presentation/location_picker.dart';
 import '../../reading/presentation/update_page_flow.dart';
 import '../application/book_progress.dart';
+import 'widgets/book_extras_section.dart';
 import 'widgets/celebration.dart';
 import '../../settings/presentation/support_prompt_dialog.dart';
 
@@ -324,6 +325,8 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
                         _QuotesSection(bookId: book.id),
                         const SizedBox(height: KSpacing.xl),
                         _TagsSection(bookId: book.id, tags: tags),
+                        const SizedBox(height: KSpacing.xl),
+                        BookExtrasSection(book: book),
                         const SizedBox(height: KSpacing.xl),
                         _DetailsSection(book: book, loan: loan),
                       ],

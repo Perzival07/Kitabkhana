@@ -868,7 +868,9 @@ entirely optional, and starring the repo or reporting a bug helps too.
 
 ## Licence
 
-Copyright © 2026 Perzival07.
+Made by **Koustav Das** ([@Perzival07](https://github.com/Perzival07)).
+
+Copyright © 2026 Koustav Das.
 
 Kitabkhana is **free and open-source software**, released under the
 [GNU General Public License v3.0](LICENSE). You may use, study, change and share it,

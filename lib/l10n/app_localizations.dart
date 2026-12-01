@@ -2326,6 +2326,24 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get settingsAppearance;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// The language option that follows the device language instead of a fixed one.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone’s language'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the language your phone is set to.'**
+  String get settingsLanguageSystemHint;
+
   /// No description provided for @settingsTheme.
   ///
   /// In en, this message translates to:
@@ -3265,8 +3283,116 @@ abstract class AppLocalizations {
   /// No description provided for @aboutMadeWithCare.
   ///
   /// In en, this message translates to:
-  /// **'Made with care'**
-  String get aboutMadeWithCare;
+  /// **'Made with care by {name}'**
+  String aboutMadeWithCare(String name);
+
+  /// No description provided for @extrasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this book'**
+  String get extrasTitle;
+
+  /// No description provided for @extrasLookUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Look it up'**
+  String get extrasLookUp;
+
+  /// No description provided for @extrasLookUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a summary, series and free copies on Wikipedia, Wikidata, Open Library and free libraries. Only the book\'s ISBN or title is sent.'**
+  String get extrasLookUpBody;
+
+  /// No description provided for @extrasLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking it up…'**
+  String get extrasLoading;
+
+  /// No description provided for @extrasNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more found for this book.'**
+  String get extrasNothing;
+
+  /// No description provided for @extrasRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get extrasRefresh;
+
+  /// No description provided for @extrasFromWikipedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more on Wikipedia'**
+  String get extrasFromWikipedia;
+
+  /// No description provided for @extrasFirstPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'First published in {year}'**
+  String extrasFirstPublished(String year);
+
+  /// No description provided for @extrasSaveDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save series and genre to this book'**
+  String get extrasSaveDetails;
+
+  /// No description provided for @extrasSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to this book'**
+  String get extrasSaved;
+
+  /// No description provided for @extrasFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read or listen for free'**
+  String get extrasFreeTitle;
+
+  /// No description provided for @extrasGutenberg.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on Project Gutenberg'**
+  String get extrasGutenberg;
+
+  /// No description provided for @extrasStandardEbooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Find on Standard Ebooks'**
+  String get extrasStandardEbooks;
+
+  /// No description provided for @extrasOpenLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on Open Library'**
+  String get extrasOpenLibrary;
+
+  /// No description provided for @extrasBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow from the Internet Archive'**
+  String get extrasBorrow;
+
+  /// No description provided for @extrasLibrivox.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen on LibriVox'**
+  String get extrasLibrivox;
+
+  /// No description provided for @extrasSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a search on that site'**
+  String get extrasSearchHint;
+
+  /// No description provided for @extrasFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free and legal: public-domain books, or a library loan.'**
+  String get extrasFreeNote;
 
   /// No description provided for @onboardingSkip.
   ///

@@ -1371,6 +1371,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsAppearance => 'চেহারা';
 
   @override
+  String get settingsLanguage => 'ভাষা';
+
+  @override
+  String get settingsLanguageSystem => 'ফোনের ভাষা';
+
+  @override
+  String get settingsLanguageSystemHint => 'আপনার ফোনের ভাষা অনুযায়ী।';
+
+  @override
   String get settingsTheme => 'থিম';
 
   @override
@@ -2012,7 +2021,67 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার নিজের, ধার দেওয়া আর প্রিয় বইয়ের একটি নিজস্ব ঘর।';
 
   @override
-  String get aboutMadeWithCare => 'যত্ন করে তৈরি';
+  String aboutMadeWithCare(String name) {
+    return '$name যত্ন করে তৈরি করেছেন';
+  }
+
+  @override
+  String get extrasTitle => 'এই বইটি সম্পর্কে';
+
+  @override
+  String get extrasLookUp => 'অনলাইনে খুঁজুন';
+
+  @override
+  String get extrasLookUpBody =>
+      'Wikipedia, Wikidata, Open Library আর বিনামূল্যের লাইব্রেরিতে সারাংশ, সিরিজ আর বিনামূল্যের কপি খুঁজুন। শুধু বইয়ের ISBN বা নাম পাঠানো হয়।';
+
+  @override
+  String get extrasLoading => 'খোঁজা হচ্ছে…';
+
+  @override
+  String get extrasNothing => 'এই বই সম্পর্কে আর কিছু পাওয়া যায়নি।';
+
+  @override
+  String get extrasRefresh => 'আবার খুঁজুন';
+
+  @override
+  String get extrasFromWikipedia => 'Wikipedia-তে আরও পড়ুন';
+
+  @override
+  String extrasFirstPublished(String year) {
+    return 'প্রথম প্রকাশ $year সালে';
+  }
+
+  @override
+  String get extrasSaveDetails => 'সিরিজ আর ধরন এই বইয়ে সেভ করুন';
+
+  @override
+  String get extrasSaved => 'এই বইয়ে সেভ হয়েছে';
+
+  @override
+  String get extrasFreeTitle => 'বিনামূল্যে পড়ুন বা শুনুন';
+
+  @override
+  String get extrasGutenberg => 'Project Gutenberg-এ পড়ুন';
+
+  @override
+  String get extrasStandardEbooks => 'Standard Ebooks-এ খুঁজুন';
+
+  @override
+  String get extrasOpenLibrary => 'Open Library-তে পড়ুন';
+
+  @override
+  String get extrasBorrow => 'Internet Archive থেকে ধার নিন';
+
+  @override
+  String get extrasLibrivox => 'LibriVox-এ শুনুন';
+
+  @override
+  String get extrasSearchHint => 'সেই সাইটে খোঁজ খুলবে';
+
+  @override
+  String get extrasFreeNote =>
+      'বিনামূল্যে ও বৈধ: পাবলিক ডোমেনের বই, বা লাইব্রেরি থেকে ধার।';
 
   @override
   String get onboardingSkip => 'এড়িয়ে যান';

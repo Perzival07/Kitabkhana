@@ -746,6 +746,10 @@
   "tagsDeleted": "Tag deleted",
   "settingsTitle": "Settings",
   "settingsAppearance": "Appearance",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "Phone’s language",
+  "settingsLanguageSystemHint": "Follows the language your phone is set to.",
+  "@settingsLanguageSystem": {"description": "The language option that follows the device language instead of a fixed one."},
   "settingsTheme": "Theme",
   "settingsThemeSystem": "System",
   "settingsThemeLight": "Light",
@@ -1165,7 +1169,39 @@
   "supportPromptLater": "Not now",
   "supportPromptNever": "Don't ask again",
   "aboutTagline": "A private home for the books you own, lend and love.",
-  "aboutMadeWithCare": "Made with care",
+  "aboutMadeWithCare": "Made with care by {name}",
+  "@aboutMadeWithCare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "extrasTitle": "About this book",
+  "extrasLookUp": "Look it up",
+  "extrasLookUpBody": "Find a summary, series and free copies on Wikipedia, Wikidata, Open Library and free libraries. Only the book's ISBN or title is sent.",
+  "extrasLoading": "Looking it up…",
+  "extrasNothing": "Nothing more found for this book.",
+  "extrasRefresh": "Look again",
+  "extrasFromWikipedia": "Read more on Wikipedia",
+  "extrasFirstPublished": "First published in {year}",
+  "@extrasFirstPublished": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "extrasSaveDetails": "Save series and genre to this book",
+  "extrasSaved": "Saved to this book",
+  "extrasFreeTitle": "Read or listen for free",
+  "extrasGutenberg": "Read on Project Gutenberg",
+  "extrasStandardEbooks": "Find on Standard Ebooks",
+  "extrasOpenLibrary": "Read on Open Library",
+  "extrasBorrow": "Borrow from the Internet Archive",
+  "extrasLibrivox": "Listen on LibriVox",
+  "extrasSearchHint": "Opens a search on that site",
+  "extrasFreeNote": "Free and legal: public-domain books, or a library loan.",
   "onboardingSkip": "Skip",
   "onboardingNext": "Next",
   "onboardingStep": "Step {current} of {total}",

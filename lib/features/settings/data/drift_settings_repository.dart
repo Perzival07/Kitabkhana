@@ -14,6 +14,7 @@ class DriftSettingsRepository implements SettingsRepository {
   final AppDatabase _db;
 
   static const themeKey = 'settings.theme';
+  static const languageKey = 'settings.language';
   static const viewKey = 'library.view';
   static const densityKey = 'settings.density';
   static const loanDaysKey = 'settings.loan_days';
@@ -36,6 +37,7 @@ class DriftSettingsRepository implements SettingsRepository {
     final cc = m[countryKey];
     return AppSettings(
       theme: pick(ThemePreference.values, m[themeKey], ThemePreference.system),
+      language: pick(AppLanguage.values, m[languageKey], AppLanguage.system),
       libraryView: pick(LibraryView.values, m[viewKey], LibraryView.grid),
       gridDensity: pick(
         GridDensity.values,
@@ -59,6 +61,7 @@ class DriftSettingsRepository implements SettingsRepository {
 
   static const _keys = <String>{
     themeKey,
+    languageKey,
     viewKey,
     densityKey,
     loanDaysKey,
@@ -96,6 +99,10 @@ class DriftSettingsRepository implements SettingsRepository {
   @override
   Future<Result<void>> setTheme(ThemePreference value) =>
       _put(themeKey, value.name);
+
+  @override
+  Future<Result<void>> setLanguage(AppLanguage value) =>
+      _put(languageKey, value.name);
 
   @override
   Future<Result<void>> setLibraryView(LibraryView value) =>

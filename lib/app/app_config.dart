@@ -17,11 +17,13 @@ const String kFeedbackEmail = String.fromEnvironment(
   defaultValue: 'daskoustav04@gmail.com',
 );
 
-/// Google Books API key, used only when Open Library has no answer. Supply
-/// with `--dart-define=GOOGLE_BOOKS_KEY=...` (CI reads it from a repository
-/// secret). Empty still tries Google, but its shared keyless quota is usually
-/// used up, so the fallback then rarely answers.
-const String kGoogleBooksKey = String.fromEnvironment('GOOGLE_BOOKS_KEY');
+/// Google Books API key, used only when Open Library has no answer. The
+/// built-in key is used unless `--dart-define=GOOGLE_BOOKS_KEY=...` supplies a
+/// non-empty one (CI passes a repository secret, which may be empty).
+const String _envGoogleBooksKey = String.fromEnvironment('GOOGLE_BOOKS_KEY');
+const String kGoogleBooksKey = _envGoogleBooksKey == ''
+    ? 'AIzaSyD4ZWYulNBxbcc7Bfav6jcPpSsGGL8JgCI'
+    : _envGoogleBooksKey;
 
 /// SHA-1 of the release signing certificate, sent with Google Books requests
 /// on Android so a key restricted to this app is accepted. Public information.
@@ -30,6 +32,9 @@ const String kReleaseCertSha1 = '9B79747109110E63F1855CB701F6CE6DA42EAB2F';
 /// Link to the privacy policy. Supply with `--dart-define=PRIVACY_URL=...`;
 /// the About screen shows the link only when it is set.
 const String kPrivacyPolicyUrl = String.fromEnvironment('PRIVACY_URL');
+
+/// The app's author, credited on the About screen and the licences page.
+const String kAuthorName = 'Koustav Das';
 
 /// Ko-fi page for optional tips, linked from the About screen.
 const String kDonateUrl = 'https://ko-fi.com/perzival07';

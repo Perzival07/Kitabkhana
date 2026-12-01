@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -13,6 +14,7 @@ import '../../../app/crash_providers.dart';
 import '../../../app/l10n/failure_message.dart';
 import '../../../app/lending_providers.dart';
 import '../../../app/library_providers.dart';
+import '../../../app/locale_provider.dart';
 import '../../../app/providers.dart';
 import '../../../app/quote_providers.dart';
 import '../../../app/reminder_providers.dart';
@@ -155,6 +157,88 @@ class _Choice<T> extends StatelessWidget {
   );
 }
 
+/// Each language by its own name, so it can be found whatever the app is
+/// showing now.
+const _languageNames = <AppLanguage, String>{
+  AppLanguage.en: 'English',
+  AppLanguage.hi: 'हिन्दी',
+  AppLanguage.bn: 'বাংলা',
+};
+
+class _LanguageTile extends ConsumerWidget {
+  const _LanguageTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final language = ref.watch(languageControllerProvider);
+    return ListTile(
+      leading: const Icon(Icons.translate_rounded),
+      title: Text(l10n.settingsLanguage),
+      subtitle: Text(
+        _languageNames[language] ?? l10n.settingsLanguageSystem,
+        locale: localeFor(language),
+      ),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: () async {
+        final picked = await showKBottomSheet<AppLanguage>(
+          context: context,
+          builder: (_) => _LanguageSheet(current: language),
+        );
+        if (picked == null || picked == language) return;
+        ref.read(languageControllerProvider.notifier).set(picked);
+        // Pending reminders are rebuilt so they arrive in the new language.
+        unawaited(ref.read(loanReminderServiceProvider).reconcile());
+        unawaited(ref.read(readingReminderServiceProvider).reconcile());
+      },
+    );
+  }
+}
+
+class _LanguageSheet extends StatelessWidget {
+  const _LanguageSheet({required this.current});
+
+  final AppLanguage current;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: KSpacing.md),
+          child: Text(
+            l10n.settingsLanguage,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        RadioGroup<AppLanguage>(
+          groupValue: current,
+          onChanged: (v) => Navigator.of(context).pop(v),
+          child: Column(
+            children: <Widget>[
+              RadioListTile<AppLanguage>(
+                value: AppLanguage.system,
+                title: Text(l10n.settingsLanguageSystem),
+                subtitle: Text(l10n.settingsLanguageSystemHint),
+                contentPadding: EdgeInsets.zero,
+              ),
+              for (final e in _languageNames.entries)
+                RadioListTile<AppLanguage>(
+                  value: e.key,
+                  title: Text(e.value, locale: localeFor(e.key)),
+                  contentPadding: EdgeInsets.zero,
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Appearance extends ConsumerWidget {
   const _Appearance();
 
@@ -168,6 +252,7 @@ class _Appearance extends ConsumerWidget {
     return _Section(
       title: l10n.settingsAppearance,
       children: <Widget>[
+        const _LanguageTile(),
         _Choice<ThemeMode>(
           label: l10n.settingsTheme,
           value: mode,

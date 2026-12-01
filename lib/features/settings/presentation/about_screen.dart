@@ -47,6 +47,7 @@ class AboutScreen extends StatelessWidget {
                     context: context,
                     applicationName: l10n.appName,
                     applicationVersion: kAppVersion,
+                    applicationLegalese: '© 2026 $kAuthorName',
                   ),
                 ),
                 if (kPrivacyPolicyUrl.isNotEmpty)
@@ -72,7 +73,8 @@ class AboutScreen extends StatelessWidget {
                 const SizedBox(height: KSpacing.huge),
                 Center(
                   child: Text(
-                    l10n.aboutMadeWithCare,
+                    l10n.aboutMadeWithCare(kAuthorName),
+                    textAlign: TextAlign.center,
                     style: theme.textTheme.labelLarge,
                   ),
                 ),

@@ -50,17 +50,20 @@ final class HttpClientProvider
 
 String _$httpClientHash() => r'7ec49beae0f15115de79f9aa98dbd250130e26d8';
 
-/// Open Library first; Google Books only when it has no answer.
+/// Open Library first; Google Books only when it has no answer; Inventaire
+/// (open data, built on Wikidata) last, for ISBNs neither knows.
 
 @ProviderFor(bookInfoSource)
 final bookInfoSourceProvider = BookInfoSourceProvider._();
 
-/// Open Library first; Google Books only when it has no answer.
+/// Open Library first; Google Books only when it has no answer; Inventaire
+/// (open data, built on Wikidata) last, for ISBNs neither knows.
 
 final class BookInfoSourceProvider
     extends $FunctionalProvider<BookInfoSource, BookInfoSource, BookInfoSource>
     with $Provider<BookInfoSource> {
-  /// Open Library first; Google Books only when it has no answer.
+  /// Open Library first; Google Books only when it has no answer; Inventaire
+  /// (open data, built on Wikidata) last, for ISBNs neither knows.
   BookInfoSourceProvider._()
     : super(
         from: null,
@@ -94,7 +97,108 @@ final class BookInfoSourceProvider
   }
 }
 
-String _$bookInfoSourceHash() => r'b113edcde914445d5f33885aa4f59fec13b4c8fe';
+String _$bookInfoSourceHash() => r'74646ae3f0926066db99b5ca021d936b011df0bd';
+
+@ProviderFor(inventaireClient)
+final inventaireClientProvider = InventaireClientProvider._();
+
+final class InventaireClientProvider
+    extends
+        $FunctionalProvider<
+          InventaireClient,
+          InventaireClient,
+          InventaireClient
+        >
+    with $Provider<InventaireClient> {
+  InventaireClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inventaireClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$inventaireClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<InventaireClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  InventaireClient create(Ref ref) {
+    return inventaireClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(InventaireClient value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InventaireClient>(value),
+    );
+  }
+}
+
+String _$inventaireClientHash() => r'a9615d46ea06001864c85c808bf5d73c04339b18';
+
+/// A book's Wikipedia summary, Wikidata facts and free copies, fetched only
+/// when the reader asks on the book page.
+
+@ProviderFor(bookExtrasService)
+final bookExtrasServiceProvider = BookExtrasServiceProvider._();
+
+/// A book's Wikipedia summary, Wikidata facts and free copies, fetched only
+/// when the reader asks on the book page.
+
+final class BookExtrasServiceProvider
+    extends
+        $FunctionalProvider<
+          BookExtrasService,
+          BookExtrasService,
+          BookExtrasService
+        >
+    with $Provider<BookExtrasService> {
+  /// A book's Wikipedia summary, Wikidata facts and free copies, fetched only
+  /// when the reader asks on the book page.
+  BookExtrasServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'bookExtrasServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$bookExtrasServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<BookExtrasService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BookExtrasService create(Ref ref) {
+    return bookExtrasService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BookExtrasService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BookExtrasService>(value),
+    );
+  }
+}
+
+String _$bookExtrasServiceHash() => r'263527f13161bec9dc2f52cd87685dc9fbc78dc2';
 
 @ProviderFor(lookupCacheStore)
 final lookupCacheStoreProvider = LookupCacheStoreProvider._();

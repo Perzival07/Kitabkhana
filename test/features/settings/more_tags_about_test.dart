@@ -285,7 +285,7 @@ void main() {
       expect(find.text('Open-source licenses'), findsOneWidget);
       expect(find.text('Privacy policy'), findsNothing);
       expect(find.text('Support on Ko-fi'), findsOneWidget);
-      expect(find.text('Made with care'), findsOneWidget);
+      expect(find.text('Made with care by Koustav Das'), findsOneWidget);
       await t.tap(find.text('Open-source licenses'));
       await t.pumpAndSettle();
       expect(find.byType(LicensePage), findsOneWidget);

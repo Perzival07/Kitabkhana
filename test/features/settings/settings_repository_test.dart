@@ -32,6 +32,7 @@ void main() {
 
   test('every setting round-trips', () async {
     await repo.setTheme(ThemePreference.dark);
+    await repo.setLanguage(AppLanguage.bn);
     await repo.setLibraryView(LibraryView.list);
     await repo.setGridDensity(GridDensity.compact);
     await repo.setDefaultLoanDays(21);
@@ -44,6 +45,7 @@ void main() {
       await repo.load(),
       const AppSettings(
         theme: ThemePreference.dark,
+        language: AppLanguage.bn,
         libraryView: LibraryView.list,
         gridDensity: GridDensity.compact,
         defaultLoanDays: 21,

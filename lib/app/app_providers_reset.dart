@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'lending_providers.dart';
 import 'library_providers.dart';
+import 'locale_provider.dart';
 import 'location_providers.dart';
 import 'theme/theme_mode_provider.dart';
 
@@ -15,5 +16,6 @@ void resetSettingsState(WidgetRef ref) {
     ..invalidate(selectedBookIdProvider)
     ..invalidate(recentLocationsProvider)
     ..invalidate(starterLocationsDoneProvider)
-    ..invalidate(themeModeControllerProvider);
+    ..invalidate(themeModeControllerProvider)
+    ..invalidate(languageControllerProvider);
 }

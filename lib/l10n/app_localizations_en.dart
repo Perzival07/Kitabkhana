@@ -1372,6 +1372,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Phone’s language';
+
+  @override
+  String get settingsLanguageSystemHint =>
+      'Follows the language your phone is set to.';
+
+  @override
   String get settingsTheme => 'Theme';
 
   @override
@@ -2013,7 +2023,67 @@ class AppLocalizationsEn extends AppLocalizations {
       'A private home for the books you own, lend and love.';
 
   @override
-  String get aboutMadeWithCare => 'Made with care';
+  String aboutMadeWithCare(String name) {
+    return 'Made with care by $name';
+  }
+
+  @override
+  String get extrasTitle => 'About this book';
+
+  @override
+  String get extrasLookUp => 'Look it up';
+
+  @override
+  String get extrasLookUpBody =>
+      'Find a summary, series and free copies on Wikipedia, Wikidata, Open Library and free libraries. Only the book\'s ISBN or title is sent.';
+
+  @override
+  String get extrasLoading => 'Looking it up…';
+
+  @override
+  String get extrasNothing => 'Nothing more found for this book.';
+
+  @override
+  String get extrasRefresh => 'Look again';
+
+  @override
+  String get extrasFromWikipedia => 'Read more on Wikipedia';
+
+  @override
+  String extrasFirstPublished(String year) {
+    return 'First published in $year';
+  }
+
+  @override
+  String get extrasSaveDetails => 'Save series and genre to this book';
+
+  @override
+  String get extrasSaved => 'Saved to this book';
+
+  @override
+  String get extrasFreeTitle => 'Read or listen for free';
+
+  @override
+  String get extrasGutenberg => 'Read on Project Gutenberg';
+
+  @override
+  String get extrasStandardEbooks => 'Find on Standard Ebooks';
+
+  @override
+  String get extrasOpenLibrary => 'Read on Open Library';
+
+  @override
+  String get extrasBorrow => 'Borrow from the Internet Archive';
+
+  @override
+  String get extrasLibrivox => 'Listen on LibriVox';
+
+  @override
+  String get extrasSearchHint => 'Opens a search on that site';
+
+  @override
+  String get extrasFreeNote =>
+      'Free and legal: public-domain books, or a library loan.';
 
   @override
   String get onboardingSkip => 'Skip';

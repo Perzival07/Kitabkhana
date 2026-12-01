@@ -18,6 +18,7 @@ import 'backup_providers.dart';
 import 'crash_providers.dart';
 import 'crash_screenshot.dart';
 import 'error_handling.dart';
+import 'locale_provider.dart';
 import 'providers.dart';
 import 'reminder_providers.dart';
 import 'router/routes.dart';
@@ -66,6 +67,9 @@ Future<void> bootstrap(AppConfig config) async {
   } on Object catch (error, stack) {
     logger.error('database failed to open', error: error, stack: stack);
   }
+
+  // The chosen language, so the first screen and the reminders use it.
+  await container.read(languageControllerProvider.notifier).ready();
 
   // First run (or after erasing everything): open on the introduction.
   try {
