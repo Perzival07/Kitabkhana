@@ -61,13 +61,17 @@ void main() {
 
     Future<void> pump(WidgetTester t) async {
       launcher = FakeLauncher();
+      final container = ProviderContainer(
+        overrides: [
+          supportPromptProvider.overrideWithValue(prompt),
+          externalLauncherProvider.overrideWithValue(launcher),
+        ],
+      );
+      addTearDown(container.dispose);
       await pumpThemed(
         t,
-        ProviderScope(
-          overrides: [
-            supportPromptProvider.overrideWithValue(prompt),
-            externalLauncherProvider.overrideWithValue(launcher),
-          ],
+        UncontrolledProviderScope(
+          container: container,
           child: Consumer(
             builder: (context, ref, _) => TextButton(
               onPressed: () => maybeAskForSupport(context, ref),
