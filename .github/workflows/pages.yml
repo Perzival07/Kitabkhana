@@ -1,15 +1,13 @@
 name: Website
 
-# Publishes the website (website/) to GitHub Pages, with the web app built
-# from this repo served under /app/. https://perzival07.github.io/Kitabkhana/
+# Publishes the website (website/) to GitHub Pages:
+# https://perzival07.github.io/Kitabkhana/
+# The web app buttons lead to website/under-development.html for now.
 on:
   push:
     branches: [main]
     paths:
       - website/**
-      - web/**
-      - lib/**
-      - pubspec.yaml
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -32,25 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.47.9"
-          channel: stable
-          cache: true
-
-      - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
-
-      - name: Build the web app under /app/
-        run: >-
-          flutter build web --wasm --release --no-web-resources-cdn
-          -t lib/main_prod.dart --base-href /Kitabkhana/app/
-
       - name: Assemble the site
         run: |
           mkdir -p _site
           cp -R website/. _site/
-          cp -R build/web _site/app
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
