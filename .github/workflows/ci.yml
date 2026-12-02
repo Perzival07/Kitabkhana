@@ -6,11 +6,6 @@ on:
     branches: [main]
   workflow_call:
   workflow_dispatch:
-    inputs:
-      ios:
-        description: "Also run the iOS no-codesign build (macOS runner)"
-        type: boolean
-        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -65,8 +60,9 @@ jobs:
       - name: Build Android debug APK (dev flavor)
         run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
 
+  # Runs on every CI run (push, pull request, release): iOS must never go
+  # unchecked.
   ios:
-    if: github.event_name == 'workflow_dispatch' && inputs.ios
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
