@@ -178,15 +178,17 @@ class _LoansScreenState extends ConsumerState<LoansScreen> {
       return w + 2 * KSpacing.xs + 8;
     }
 
-    final needed =
-        labelWidth(l10n.loansTabLent, lent.length) +
-        labelWidth(l10n.loansTabBorrowed, borrowed.length) +
-        labelWidth(l10n.loansTabOverdue, overdue.length) +
-        labelWidth(l10n.loansTabHistory, 0);
+    // Fixed tabs each get an equal share of the width, so the widest label
+    // decides: one long word can overflow its quarter while the total fits.
+    final widest = <double>[
+      labelWidth(l10n.loansTabLent, lent.length),
+      labelWidth(l10n.loansTabBorrowed, borrowed.length),
+      labelWidth(l10n.loansTabOverdue, overdue.length),
+      labelWidth(l10n.loansTabHistory, 0),
+    ].reduce((a, b) => a > b ? a : b);
+    final width = MediaQuery.sizeOf(context).width;
     final scrollTabs =
-        scaler.scale(1) > 1.2 ||
-        MediaQuery.sizeOf(context).width < 360 ||
-        needed > MediaQuery.sizeOf(context).width;
+        scaler.scale(1) > 1.2 || width < 360 || widest * 4 > width;
     return DefaultTabController(
       length: 4,
       child: Scaffold(

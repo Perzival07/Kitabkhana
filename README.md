@@ -566,6 +566,13 @@ dart format lib test integration_test test_driver
 flutter analyze --fatal-infos --fatal-warnings
 ```
 
+### Build output
+
+Build output is not committed. `.gitignore` covers `/build/` (Flutter's output, including
+`build/reports/`) and `/android/build/`, where Gradle writes its own reports, such as
+`android/build/reports/problems/problems-report.html`. Open that report locally to see
+Gradle deprecation warnings after an Android build.
+
 ### Regenerating the screenshots
 
 ```sh

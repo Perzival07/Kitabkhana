@@ -36,8 +36,29 @@ void main() {
     test('app_$locale.arb keeps every placeholder and plural case', () {
       for (final key in en.keys) {
         expect(_args(tr[key]!), _args(en[key]!), reason: '$locale $key');
-        expect(_cases(tr[key]!), _cases(en[key]!), reason: '$locale $key');
+        // Languages count differently, so a translation may add plural
+        // cases, but it must keep every case the English message has.
+        expect(
+          _cases(tr[key]!),
+          containsAll(_cases(en[key]!)),
+          reason: '$locale $key',
+        );
         expect(tr[key]!.trim(), isNotEmpty, reason: '$locale $key');
+      }
+    });
+  }
+
+  // Hindi and Bengali plural rules put 0 in the "one" category, so a
+  // message with only `=1{` and `other{` shows the "1" text for a count of
+  // 0 ("1 कवर कॉपी नहीं हो सका" for none). An explicit `=0{` prevents that.
+  for (final locale in <String>['hi', 'bn']) {
+    test('app_$locale.arb gives every =1 plural a =0 case', () {
+      final tr = _messages('lib/l10n/app_$locale.arb');
+      for (final e in tr.entries) {
+        final cases = _cases(e.value);
+        if (cases.contains('=1{') && !cases.contains('one{')) {
+          expect(cases, contains('=0{'), reason: '$locale ${e.key}');
+        }
       }
     });
   }

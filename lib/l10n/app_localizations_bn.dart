@@ -625,6 +625,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই কোথায় রাখবেন…',
       one: '1টি বই কোথায় রাখবেন…',
+      zero: '$countটি বই কোথায় রাখবেন…',
     );
     return '$_temp0';
   }
@@ -776,6 +777,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই ফেরতের তারিখ পেরিয়ে গেছে',
       one: '1টি বই ফেরতের তারিখ পেরিয়ে গেছে',
+      zero: '$countটি বই ফেরতের তারিখ পেরিয়ে গেছে',
     );
     return '$_temp0';
   }
@@ -824,6 +826,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'গতির চেয়ে $countটি বই এগিয়ে',
       one: 'গতির চেয়ে 1টি বই এগিয়ে',
+      zero: 'গতির চেয়ে $countটি বই এগিয়ে',
     );
     return '$_temp0';
   }
@@ -835,6 +838,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'গতির চেয়ে $countটি বই পিছিয়ে',
       one: 'গতির চেয়ে 1টি বই পিছিয়ে',
+      zero: 'গতির চেয়ে $countটি বই পিছিয়ে',
     );
     return '$_temp0';
   }
@@ -849,6 +853,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই কম হল',
       one: '1টি বই কম হল',
+      zero: '$countটি বই কম হল',
     );
     return '$_temp0';
   }
@@ -901,6 +906,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই',
       one: '1টি বই',
+      zero: '$countটি বই',
     );
     return '$_temp0';
   }
@@ -1162,18 +1168,21 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$booksটি বই',
       one: '1টি বই',
+      zero: '$booksটি বই',
     );
     String _temp1 = intl.Intl.pluralLogic(
       loans,
       locale: localeName,
       other: '$loansটি ধার',
       one: '1টি ধার',
+      zero: '$loansটি ধার',
     );
     String _temp2 = intl.Intl.pluralLogic(
       quotes,
       locale: localeName,
       other: '$quotesটি উদ্ধৃতি',
       one: '1টি উদ্ধৃতি',
+      zero: '$quotesটি উদ্ধৃতি',
     );
     return '$date-এ তৈরি: $_temp0, $_temp1, $_temp2।';
   }
@@ -1212,18 +1221,21 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$booksটি বই',
       one: '1টি বই',
+      zero: '$booksটি বই',
     );
     String _temp1 = intl.Intl.pluralLogic(
       loans,
       locale: localeName,
       other: '$loansটি ধার',
       one: '1টি ধার',
+      zero: '$loansটি ধার',
     );
     String _temp2 = intl.Intl.pluralLogic(
       quotes,
       locale: localeName,
       other: '$quotesটি উদ্ধৃতি',
       one: '1টি উদ্ধৃতি',
+      zero: '$quotesটি উদ্ধৃতি',
     );
     return 'আনা হল: $_temp0, $_temp1, $_temp2।';
   }
@@ -1235,6 +1247,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি প্রচ্ছদ কপি করা গেল না।',
       one: '1টি প্রচ্ছদ কপি করা গেল না।',
+      zero: '$countটি প্রচ্ছদ কপি করা গেল না।',
     );
     return '$_temp0';
   }
@@ -1422,6 +1435,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$year-এ $countটি বই',
       one: '$year-এ 1টি বই',
+      zero: '$year-এ $countটি বই',
     );
     return '$_temp0';
   }
@@ -1457,6 +1471,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$count দিন',
       one: '1 দিন',
+      zero: '$count দিন',
     );
     return '$_temp0';
   }
@@ -1596,6 +1611,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'ফাইলে $countটি বই',
       one: 'ফাইলে 1টি বই',
+      zero: 'ফাইলে $countটি বই',
     );
     return '$_temp0, $existingটি আগে থেকেই আপনার লাইব্রেরিতে।';
   }
@@ -1607,6 +1623,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই যোগ করুন',
       one: '1টি বই যোগ করুন',
+      zero: '$countটি বই যোগ করুন',
     );
     return '$_temp0';
   }
@@ -1619,6 +1636,8 @@ class AppLocalizationsBn extends AppLocalizations {
       other:
           '$countটি বই আপনার \'পড়তে চাই\' তালিকায় আছে। এগুলো কোথায় রাখবেন?',
       one: '1টি বই আপনার \'পড়তে চাই\' তালিকায় আছে। এটি কোথায় রাখবেন?',
+      zero:
+          '$countটি বই আপনার \'পড়তে চাই\' তালিকায় আছে। এগুলো কোথায় রাখবেন?',
     );
     return '$_temp0';
   }
@@ -1719,6 +1738,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'বই শেষ করেছি',
       one: 'বই শেষ করেছি',
+      zero: 'বই শেষ করেছি',
     );
     return '$_temp0';
   }
@@ -1899,6 +1919,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই ফেরতের তারিখ পেরিয়েছে',
       one: '1টি বই ফেরতের তারিখ পেরিয়েছে',
+      zero: '$countটি বই ফেরতের তারিখ পেরিয়েছে',
     );
     return '$_temp0';
   }
@@ -1910,6 +1931,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$countটি বই ধার দেওয়া',
       one: '1টি বই ধার দেওয়া',
+      zero: '$countটি বই ধার দেওয়া',
     );
     return '$_temp0';
   }
@@ -1921,6 +1943,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'আরও $countটি পড়া চলছে',
       one: 'আরও 1টি পড়া চলছে',
+      zero: 'আরও $countটি পড়া চলছে',
     );
     return '$_temp0';
   }
@@ -2175,6 +2198,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: 'আপনার গতিতে প্রায় $count দিন বাকি',
       one: 'আপনার গতিতে প্রায় 1 দিন বাকি',
+      zero: 'আপনার গতিতে প্রায় $count দিন বাকি',
     );
     return '$_temp0';
   }
@@ -2205,6 +2229,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$count তারা দিন',
       one: '1 তারা দিন',
+      zero: '$count তারা দিন',
     );
     return '$_temp0';
   }
@@ -2672,6 +2697,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$count দিনে ফেরত',
       one: 'কাল ফেরত',
+      zero: '$count দিনে ফেরত',
     );
     return '$_temp0';
   }
@@ -2683,6 +2709,7 @@ class AppLocalizationsBn extends AppLocalizations {
       locale: localeName,
       other: '$count দিন দেরি',
       one: '1 দিন দেরি',
+      zero: '$count দিন দেরি',
     );
     return '$_temp0';
   }

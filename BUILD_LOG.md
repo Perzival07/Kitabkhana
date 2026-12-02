@@ -249,3 +249,9 @@ Tick a task only when it is green (see Definition of Green).
 - **Website**: a static landing page in `website/` with bundled fonts and screenshots.
 - Checked on Linux: `flutter analyze` is clean, and `flutter test --exclude-tags golden` passes (1,538 tests, 67 skipped).
 - Still open: the settings and book-detail goldens need regenerating on macOS (`flutter test --update-goldens`), because both screens changed. On the web, the CSP does not allow gutendex.com or librivox.org, so those free-reading lookups are blocked there. Not tried on a device.
+
+## Bangla and Hindi on a real phone
+- New `integration_test/locale_tour_test.dart` opens all 13 main screens in Bangla and Hindi, at normal and 200% text, on a real device (Galaxy A35, Android 16). It fails on overflow or exceptions, saves a screenshot per screen and prints visible Latin-script text for review. All 52 pass.
+- **Loans tabs overflowed in Hindi** ("तारीख निकली" by 6.4 px at 384 dp). Fixed tabs each get a quarter of the width, so the scroll decision now compares the widest label to a quarter of the screen, not the sum of all labels to the whole width.
+- **A count of 0 read as "1" in Hindi and Bengali**: their plural rules put 0 in "one", so `=1{}` messages without `=0{}` showed the singular text for 0. 23 Hindi and 22 Bengali messages got an explicit `=0{}`, and `test/l10n/arb_parity_test.dart` now requires it. Translations may add plural cases beyond English's. Also fixed the Hindi "12 में से 1 किताबें" to "किताब".
+- Android build output (`/android/build/`) is ignored, as noted in the README.
