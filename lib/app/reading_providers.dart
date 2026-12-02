@@ -184,6 +184,6 @@ ReadAgain readAgain(Ref ref) => ReadAgain(
 Stream<List<ReadThrough>> bookReadThroughs(Ref ref, String bookId) =>
     ref.watch(readThroughRepositoryProvider).watchForBook(bookId);
 
-/// The home-screen widget (Android only). Tests swap in a fake.
+/// The home-screen widget (Android and iOS). Tests swap in a fake.
 @Riverpod(keepAlive: true)
-HomeScreenWidget homeScreenWidget(Ref ref) => const AndroidHomeScreenWidget();
+HomeScreenWidget homeScreenWidget(Ref ref) => const PlatformHomeScreenWidget();

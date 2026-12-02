@@ -68,6 +68,16 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>hi</string>
+			<string>bn</string>
+		</array>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>whatsapp</string>
+		</array>
 		<key>NSCameraUsageDescription</key>
 		<string>Kitabkhana uses the camera to scan a book's barcode (so you never buy it twice) and to photograph a cover or a line you love. Scans and photos are read on your phone and are never uploaded.</string>
 		<key>NSPhotoLibraryUsageDescription</key>

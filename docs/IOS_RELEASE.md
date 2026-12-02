@@ -12,8 +12,12 @@ to fix small things on the first run, and treat this file as the plan.
    lists those configuration names; `fastlane` and the build command below need
    the `prod` scheme to exist.
 3. Bundle IDs: `com.kitabkhana.kitabkhana` (prod) and `.dev` (dev). Register the
-   prod ID in the developer portal, or let Xcode do it. Capabilities: none are
-   required. **Notifications** need no entitlement for local notifications; the
+   prod ID in the developer portal, or let Xcode do it. Capabilities: **App Groups**
+   (`group.com.kitabkhana.kitabkhana`) on both the app and the `ReadingWidget`
+   extension (`com.kitabkhana.kitabkhana.ReadingWidget`, register that ID too):
+   the home-screen widget reads the app's text from that shared container.
+   Entitlements are in `ios/Runner/Runner.entitlements` and
+   `ios/ReadingWidget/ReadingWidget.entitlements`. **Notifications** need no entitlement for local notifications; the
    app asks permission at runtime. Do not add Push Notifications, iCloud, or
    Background Modes: the app uses none, and each adds review questions.
 4. Signing: in Xcode, target Runner > Signing & Capabilities > tick

@@ -469,7 +469,7 @@ bar.
 | Quote photos are thrown away | The photo goes to a temp file for ML Kit and is deleted in a `finally`. Only the text is kept. |
 | No silent cloud copy | Android: `allowBackup="false"` and data-extraction rules that exclude every domain. iOS: the app's folders are marked *excluded from backup*, so iCloud and computer backups skip them. |
 | HTTPS only | No cleartext on Android, no ATS exception on iOS, `upgrade-insecure-requests` on the web. |
-| Minimal permissions | Android: `INTERNET`, `CAMERA`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, with **no** exact-alarm permission. iOS: camera and photo library only. |
+| Minimal permissions | Android: `INTERNET`, `CAMERA`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, with **no** exact-alarm permission. iOS: camera and photo library only, plus an App Group shared with the home-screen widget. |
 | No third-party CDN on the web | Built with `--no-web-resources-cdn`, and the CSP locks scripts to `'self'`. |
 
 The full maintainer view is in [docs/PRIVACY.md](docs/PRIVACY.md). The public policy is in
