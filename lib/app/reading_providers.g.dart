@@ -844,12 +844,12 @@ final class BookReadThroughsFamily extends $Family
   String toString() => r'bookReadThroughsProvider';
 }
 
-/// The home-screen widget (Android only). Tests swap in a fake.
+/// The home-screen widget (Android and iOS). Tests swap in a fake.
 
 @ProviderFor(homeScreenWidget)
 final homeScreenWidgetProvider = HomeScreenWidgetProvider._();
 
-/// The home-screen widget (Android only). Tests swap in a fake.
+/// The home-screen widget (Android and iOS). Tests swap in a fake.
 
 final class HomeScreenWidgetProvider
     extends
@@ -859,7 +859,7 @@ final class HomeScreenWidgetProvider
           HomeScreenWidget
         >
     with $Provider<HomeScreenWidget> {
-  /// The home-screen widget (Android only). Tests swap in a fake.
+  /// The home-screen widget (Android and iOS). Tests swap in a fake.
   HomeScreenWidgetProvider._()
     : super(
         from: null,
@@ -893,4 +893,4 @@ final class HomeScreenWidgetProvider
   }
 }
 
-String _$homeScreenWidgetHash() => r'aa3a8eafee83674da12a75468ce768760bec5590';
+String _$homeScreenWidgetHash() => r'13dda02ad6536c4684d14a8e1a343ff88cf8eb7c';
