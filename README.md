@@ -9,6 +9,8 @@
 
 **A private, offline-first home library and reading tracker for Android, iOS and the web.**
 
+🌐 **Website:** [perzival07.github.io/Kitabkhana](https://perzival07.github.io/Kitabkhana/)
+
 *Kitabkhana* (کتاب‌خانہ / किताबख़ाना) means "house of books". The app answers three
 questions, with no internet and no account:
 
@@ -114,11 +116,12 @@ once its secrets are added (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## Screens
 
-All screenshots below come from the app itself, rendered by
+The phone screenshots below were taken on a real Android phone running the production
+release (v1.2.0), loaded with the built-in demo library of public-domain classics
+(`StoreDemoSeeder`, restored from a backup). The tablet layouts and the problem-report prompt
+cannot be shown on a phone, so they are still rendered by
 [`test/tool/generate_readme_screenshots_test.dart`](test/tool/generate_readme_screenshots_test.dart)
-with the built-in demo library of public-domain classics (`StoreDemoSeeder`). The camera
-picture on the scan screens is a stand-in, because a test cannot open a camera.
-[Regenerate them](#regenerating-the-screenshots) whenever the UI changes.
+([regenerating the screenshots](#regenerating-the-screenshots)).
 
 ### First run
 
